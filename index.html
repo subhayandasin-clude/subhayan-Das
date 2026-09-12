@@ -1486,6 +1486,35 @@
             animation: wz-text-sheen 5s linear infinite;
         }
 
+        /* main logo shown in place of the loader wordmark (set by the script
+           below only once the file has actually loaded — otherwise the
+           original WINZONE lettering simply stays as it is) */
+        .loader-brand.wz-logo-mode {
+            font-size: 0;
+            line-height: 0;
+            letter-spacing: 0;
+            text-shadow: none;
+            background: none;
+            animation: none;
+        }
+
+        .wz-loader-logo {
+            display: block;
+            width: 230px;
+            max-width: 64vw;
+            max-height: 100px;
+            height: auto;
+            margin: 0 auto 4px auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(0, 242, 254, 0.45));
+            animation: wz-logo-pop 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+        }
+
+        @keyframes wz-logo-pop {
+            0%   { opacity: 0; transform: translateY(8px) scale(0.9); }
+            100% { opacity: 1; transform: none; }
+        }
+
         .loader-sub { animation: wz-fade-soft 2.2s ease-in-out infinite; }
 
         @keyframes wz-fade-soft {
@@ -2654,6 +2683,96 @@
 
         function $(sel, ctx) { return (ctx || document).querySelector(sel); }
         function $all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+        /* ============================================================
+           0. LOGO WIRING  —  THE ONLY BLOCK YOU NORMALLY EDIT
+           ------------------------------------------------------------
+           LOGO_BASE : where the PNG files live.
+                 ''                              -> same folder as this page
+                 'images/'                       -> an "images" sub-folder
+                 'https://yoursite.com/img/'     -> any other host / CDN
+                 (keep the closing slash)
+
+           LOGOS     : site title (exactly as printed on the card)
+                       -> PNG file name.
+                       A list may be given instead of one name; each is
+                       tried in order until one loads, e.g.
+                           'royal444.vip': ['royal444.png', 'royal.png']
+
+           A name that fails to load never breaks the page: the previous
+           image stays, and if that is missing too the branded monogram
+           fallback is drawn instead.
+           ============================================================ */
+        var LOGO_BASE = '';
+
+        var LOGOS = {
+            'main':             'main-logo.png',
+            'winzone444.win':   'winzone444.png',
+            'candy444.com':     'candy444.png',
+            'winzone444.com':   'winzone444.png',
+            'dreamz444.club':   'dreamz444.png',
+            'garuda7777.co':    'garuda7777.png',
+            'royal444.vip':     'royal444.png'
+        };
+
+        function logoUrl(file) {
+            if (!file) { return ''; }
+            /* absolute URLs and root paths are used untouched */
+            if (/^(https?:)?\/\//i.test(file) || file.charAt(0) === '/') { return file; }
+            return LOGO_BASE + file;
+        }
+
+        /* swap the image in only after the file is confirmed to load, so a
+           wrong or missing name can never leave a broken icon on screen */
+        function applyLogo(img, entry, done) {
+            var list = (Object.prototype.toString.call(entry) === '[object Array]') ? entry.slice() : [entry];
+
+            (function next() {
+                if (!list.length) { if (done) { done(null); } return; }
+
+                var url = logoUrl(list.shift());
+                if (!url) { return next(); }
+
+                var probe = new Image();
+                probe.onload = function () {
+                    if (img && img.getAttribute('src') !== url) { img.src = url; }
+                    if (done) { done(url); }
+                };
+                probe.onerror = next;
+                probe.src = url;
+            })();
+        }
+
+        /* 0a — set every logo on the page automatically */
+        safely(function () {
+            var headerImg = $('.header-logo-box img');
+            if (headerImg && LOGOS.main) { applyLogo(headerImg, LOGOS.main); }
+
+            $all('.card').forEach(function (card) {
+                var img = $('.logo-box img', card);
+                var titleEl = $('.site-title', card);
+                if (!img || !titleEl) { return; }
+
+                var key = (titleEl.textContent || '').trim().toLowerCase();
+                if (LOGOS[key]) { applyLogo(img, LOGOS[key]); }
+            });
+        });
+
+        /* 0b — show the main logo instead of the loader wordmark */
+        safely(function () {
+            var brand = $('.loader-brand');
+            if (!brand || !LOGOS.main) { return; }
+
+            applyLogo(null, LOGOS.main, function (url) {
+                if (!url) { return; }               /* not found: keep the WINZONE text */
+                var img = document.createElement('img');
+                img.src = url;
+                img.alt = 'WINZONE';
+                img.className = 'wz-loader-logo';
+                brand.classList.add('wz-logo-mode');
+                brand.insertBefore(img, brand.firstChild);
+            });
+        });
 
         /* ------------------------------------------------------------
            1. SCROLL REVEAL  (staggered, self-cleaning)
