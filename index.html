@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WINZONE | Official Sports & Gaming Network</title>
+    
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <!-- Google Fonts: Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <style>
+        :root {
+            --bg-main: #02050e;
+            --card-inner-bg: #070d19;
+            --gold-primary: #ffb703;
+            --cyan-primary: #00f2fe;
+            --neon-green: #10b981;
+            --font-en: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3.8rem 1rem 3rem 1rem;
+            font-family: var(--font-en);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ====================================================
+           1. 3D CASINO CARDS LOADER SCREEN
+           ==================================================== */
+        #pageLoader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background: radial-gradient(circle at center, #0c1527 0%, #02050e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999999;
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s;
+        }
+
+        #pageLoader.loader-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .cards-stage {
+            position: relative;
+            width: 180px;
+            height: 170px;
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .deck-aura {
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            background: radial-gradient(circle, rgba(255, 183, 3, 0.25) 0%, rgba(0, 242, 254, 0.15) 50%, transparent 70%);
+            border-radius: 50%;
+            animation: aura-breathe 2.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes aura-breathe {
+            0% { transform: scale(0.85); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .vip-card {
+            position: absolute;
+            width: 90px;
+            height: 135px;
+            border-radius: 12px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.95);
+            transform-origin: center bottom;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .vip-card::after {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: -150%;
+            width: 70%;
+            height: 220%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform: rotate(30deg);
+            animation: holo-shine 2.4s ease-in-out infinite;
+        }
+
+        @keyframes holo-shine {
+            0% { left: -150%; }
+            45%, 100% { left: 180%; }
+        }
+
+        .card-spades {
+            background: linear-gradient(145deg, #0f1c33 0%, #040914 100%);
+            border-color: var(--cyan-primary);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.35);
+            animation: fan-spades 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            z-index: 1;
+        }
+
+        .card-diamonds {
+            background: linear-gradient(145deg, #1f1807 0%, #060501 100%);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 30px rgba(255, 183, 3, 0.45);
+            animation: fan-diamonds 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            z-index: 2;
+        }
+
+        .card-hearts {
+            background: linear-gradient(145deg, #240c0e 0%, #080203 100%);
+            border-color: #ef4444;
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.35);
+            animation: fan-hearts 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            z-index: 3;
+        }
+
+        @keyframes fan-spades {
+            0%, 15% { transform: translate(0, 0) rotate(0deg) scale(0.98); }
+            45%, 70% { transform: translate(-42px, -8px) rotate(-20deg) scale(1.02); }
+            95%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.98); }
+        }
+
+        @keyframes fan-diamonds {
+            0%, 15% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            45%, 70% { transform: translate(0, -22px) scale(1.08); }
+            95%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+        }
+
+        @keyframes fan-hearts {
+            0%, 15% { transform: translate(0, 0) rotate(0deg) scale(0.98); }
+            45%, 70% { transform: translate(42px, -8px) rotate(20deg) scale(1.02); }
+            95%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.98); }
+        }
+
+        .card-val {
+            font-family: var(--font-en);
+            font-weight: 900;
+            font-size: 0.85rem;
+            line-height: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-val.bottom-val { transform: rotate(180deg); }
+        .card-center-suit {
+            text-align: center;
+            font-size: 1.9rem;
+            filter: drop-shadow(0 0 6px currentColor);
+        }
+
+        .suit-spades { color: var(--cyan-primary); }
+        .suit-diamonds { color: var(--gold-primary); }
+        .suit-hearts { color: #ef4444; }
+
+        .loader-brand {
+            font-family: var(--font-en);
+            font-size: 1.7rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.7);
+        }
+
+        .loader-bar-wrap {
+            width: 170px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 8px auto 6px auto;
+        }
+
+        .loader-bar-fill {
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyan-primary), var(--gold-primary));
+            border-radius: 6px;
+            animation: bar-glide 1.6s ease-in-out infinite;
+        }
+
+        @keyframes bar-glide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(260%); }
+        }
+
+        .loader-sub {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+
+        /* Top Running Marquee Bar */
+        .top-running-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 38px;
+            background: #060e1d;
+            border-bottom: 1px solid rgba(0, 242, 254, 0.25);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            z-index: 9999;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+        }
+
+        .top-running-content {
+            display: flex;
+            white-space: nowrap;
+            animation: top-marquee 24s linear infinite;
+        }
+
+        .top-running-bar:hover .top-running-content { animation-play-state: paused; }
+
+        .top-running-content span {
+            font-family: var(--font-en);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: #ffffff;
+            text-transform: uppercase;
+            padding-right: 42px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight-tag {
+            color: var(--cyan-primary);
+            background: rgba(0, 242, 254, 0.1);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 242, 254, 0.4);
+        }
+
+        @keyframes top-marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Ambient Stadium Background */
+        .bg-stadium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(rgba(2, 5, 14, 0.94), rgba(2, 5, 14, 0.98)),
+                        url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1600&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        #fallingCashCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            margin-bottom: 1.4rem;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-logo-box {
+            width: 220px;
+            height: 92px;
+            background: #060b17;
+            border: 1.5px dashed rgba(0, 242, 254, 0.5);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            padding: 6px 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+        }
+
+        .header-logo-box img {
+            max-width: 95%;
+            max-height: 80px;
+            object-fit: contain;
+        }
+
+        .since-badge {
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.4);
+            color: var(--cyan-primary);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .top-badge {
+            background: rgba(255, 183, 3, 0.08);
+            border: 1px solid rgba(255, 183, 3, 0.4);
+            padding: 5px 16px;
+            border-radius: 30px;
+            margin-bottom: 10px;
+        }
+
+        .top-badge-en {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--gold-primary);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .header h1 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff 25%, #00f2fe 65%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(0, 242, 254, 0.35);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .header .subtitle-text {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .rating-pill {
+            margin-top: 10px;
+            background: #080f1e;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            padding: 5px 16px;
+            border-radius: 20px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .rating-pill-top {
+            font-size: 0.75rem;
+            font-weight: 900;
+            color: var(--cyan-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .rating-pill-bottom {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        /* Trust Strip */
+        .trust-guarantee-bar {
+            width: 100%;
+            max-width: 420px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: #060b17;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 9px 8px;
+            margin-bottom: 1.2rem;
+            z-index: 2;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .trust-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0 4px;
+        }
+
+        .trust-item:last-child { border-right: none; }
+        .trust-item i { color: var(--cyan-primary); font-size: 1rem; margin-bottom: 3px; }
+
+        .trust-item-title {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .trust-item-sub {
+            font-size: 0.62rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        /* Filter Tabs */
+        .interactive-filter-nav {
+            width: 100%;
+            max-width: 420px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 1.4rem;
+            z-index: 2;
+        }
+
+        .filter-pill {
+            background: #080f1d;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-family: var(--font-en);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 8px 6px;
+            border-radius: 14px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .filter-pill.active {
+            background: #101c33;
+            border-color: var(--cyan-primary);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(0, 242, 254, 0.25);
+        }
+
+        /* Section Headings */
+        .section-label {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 30px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            margin-bottom: -0.2rem;
+            text-align: center;
+        }
+
+        .section-label.auto-label {
+            background: rgba(0, 242, 254, 0.06);
+            border: 1.5px solid rgba(16, 185, 129, 0.6);
+            color: var(--neon-green);
+        }
+
+        .section-label.manual-label {
+            background: rgba(255, 183, 3, 0.06);
+            border: 1.5px solid rgba(255, 183, 3, 0.6);
+            color: var(--gold-primary);
+            margin-top: 1.2rem;
+        }
+
+        /* Cards Layout */
+        .container {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 1.4rem;
+        }
+
+        .card-wrapper {
+            position: relative;
+            border-radius: 22px;
+            padding: 3px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.95);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-wrapper:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Auto: Cyan/Green RGB */
+        .card-wrapper.auto-card-wrapper {
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.95), 0 0 24px rgba(0, 242, 254, 0.45);
+        }
+
+        .card-wrapper.auto-card-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(#00f2fe, #00ff88, #0066ff, #38ef7d, #00f2fe);
+            animation: rotate-auto-rgb 2.4s linear infinite;
+        }
+
+        @keyframes rotate-auto-rgb {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Manual: Gold/Amber RGB */
+        .card-wrapper.manual-card-wrapper {
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.95), 0 0 24px rgba(255, 183, 3, 0.45);
+        }
+
+        .card-wrapper.manual-card-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(#ffb703, #ff0055, #ff5100, #c400ff, #ffb703);
+            animation: rotate-manual-rgb 2.6s linear infinite;
+        }
+
+        @keyframes rotate-manual-rgb {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: var(--card-inner-bg);
+            border-radius: 19px;
+            padding: 1.1rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.95);
+        }
+
+        .card-header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .corner-ribbon {
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 3.5px 10px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .auto-ribbon {
+            background: linear-gradient(135deg, #00f2fe, #10b981);
+            color: #020617;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        .manual-ribbon {
+            background: linear-gradient(135deg, #ffb703, #ff8800);
+            color: #020617;
+            box-shadow: 0 0 10px rgba(255, 183, 3, 0.5);
+        }
+
+        .live-tag {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 3.5px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--neon-green);
+            animation: pulse-dot 1.2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.85); }
+        }
+
+        .live-text-en {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            letter-spacing: 0.5px;
+        }
+
+        /* Logo Box */
+        .logo-box {
+            width: 220px;
+            height: 75px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 0.7rem;
+            padding: 4px 8px;
+            background: #030712;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.85);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .auto-card-wrapper .logo-box { border: 1.5px dashed rgba(0, 242, 254, 0.4); }
+        .manual-card-wrapper .logo-box { border: 1.5px dashed rgba(255, 183, 3, 0.4); }
+
+        .logo-box img {
+            max-width: 90%;
+            max-height: 52px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.7));
+        }
+
+        /* EXACT BALANCED WINZONE SCALING: FITS FROM W TO E COMPLETELY */
+        .logo-box img.winzone-img {
+            max-width: none !important;
+            max-height: none !important;
+            width: 92% !important;
+            height: auto !important;
+            transform: scale(1.6) !important;
+            transform-origin: center center !important;
+            filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.5));
+        }
+
+        .site-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Badges */
+        .badge {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 14px;
+            margin-bottom: 1.1rem;
+            background: rgba(0, 0, 0, 0.45);
+            min-height: 52px;
+        }
+
+        .badge.auto-badge { border: 1px solid rgba(0, 242, 254, 0.3); }
+        .badge.manual-badge { border: 1px solid rgba(255, 183, 3, 0.3); }
+
+        .badge-content {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        .badge-title {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge-sub {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        /* Play Buttons */
+        .btn-play-wrapper {
+            width: 100%;
+            position: relative;
+            border-radius: 16px;
+            padding: 1.5px;
+        }
+
+        .auto-btn-wrapper {
+            background: linear-gradient(135deg, #00f2fe, #10b981);
+            box-shadow: 0 4px 18px rgba(0, 242, 254, 0.3);
+        }
+
+        .manual-btn-wrapper {
+            background: linear-gradient(135deg, #ffb703, #ff8800);
+            box-shadow: 0 4px 18px rgba(255, 183, 3, 0.3);
+        }
+
+        .btn-play {
+            width: 100%;
+            min-height: 52px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.25s ease;
+        }
+
+        .auto-btn {
+            background: linear-gradient(135deg, #051a24 0%, #020d14 100%);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+        }
+
+        .manual-btn {
+            background: linear-gradient(135deg, #221303 0%, #110901 100%);
+            border: 1px solid rgba(255, 183, 3, 0.25);
+        }
+
+        .btn-play::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -120%;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: rotate(25deg);
+            animation: laser-shine 3.2s infinite;
+        }
+
+        @keyframes laser-shine {
+            0% { left: -120%; }
+            30% { left: 160%; }
+            100% { left: 160%; }
+        }
+
+        .btn-text-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            z-index: 2;
+            gap: 2px;
+        }
+
+        .btn-main-text {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .auto-btn .btn-sub-text {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #79c7ff;
+            line-height: 1.2;
+        }
+
+        .manual-btn .btn-sub-text {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #ffda79;
+            line-height: 1.2;
+        }
+
+        .btn-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #020617;
+            font-size: 1rem;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .auto-btn .btn-icon-box {
+            background: linear-gradient(135deg, #00f2fe 0%, #10b981 100%);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+        }
+
+        .manual-btn .btn-icon-box {
+            background: linear-gradient(135deg, #ffb703 0%, #ff8800 100%);
+            box-shadow: 0 0 10px rgba(255, 183, 3, 0.6);
+        }
+
+        .btn-play:active { transform: scale(0.97); }
+
+        /* Payment Strip */
+        .payment-methods-strip {
+            width: 100%;
+            max-width: 420px;
+            background: #060b17;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 16px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1.6rem;
+            z-index: 2;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .payment-header { text-align: center; line-height: 1.3; }
+        .payment-header-title {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: var(--cyan-primary);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .payment-header-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .payment-icons-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 8px;
+        }
+
+        .payment-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .payment-item i { color: var(--cyan-primary); font-size: 0.95rem; }
+
+        /* Live Stats */
+        .live-stats-wrapper {
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 1.8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-section-title { text-align: center; margin-bottom: 12px; line-height: 1.35; }
+        .stats-section-title-main {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .stats-section-title-sub {
+            color: #94a3b8;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: #060b17;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 12px 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .stat-card i { font-size: 1.2rem; margin-bottom: 4px; }
+        .stat-card.winnings i { color: var(--gold-primary); }
+        .stat-card.deposit i { color: var(--cyan-primary); }
+        .stat-card.withdraw i { color: var(--neon-green); }
+        .stat-card.users i { color: #d400d4; }
+
+        .stat-number {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .stat-label-title {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: #94a3b8;
+            margin-top: 3px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .stat-label-sub {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+
+        /* WhatsApp Support Teams */
+        .teams-section {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+            margin-top: 0.5rem;
+        }
+
+        .teams-header { text-align: center; margin-bottom: 6px; line-height: 1.35; }
+        .teams-header-main {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--cyan-primary);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .teams-header-sub {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .team-card-wrapper {
+            position: relative;
+            border-radius: 20px;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), rgba(0, 242, 254, 0.3));
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+            transition: transform 0.25s ease;
+        }
+
+        .team-card {
+            width: 100%;
+            background: #060b17;
+            border-radius: 18px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            overflow: hidden;
+            gap: 10px;
+        }
+
+        .team-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+            min-width: 0;
+        }
+
+        .team-icon-box {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #020617;
+            font-size: 1.6rem;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.4);
+            flex-shrink: 0;
+        }
+
+        .team-info { display: flex; flex-direction: column; text-align: left; min-width: 0; }
+        .team-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .team-pill {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: var(--neon-green);
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .team-desc {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-top: 2px;
+            line-height: 1.25;
+        }
+
+        .team-btn-action {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #020617;
+            font-family: var(--font-en);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+            white-space: nowrap;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .team-card-wrapper:active { transform: scale(0.98); }
+
+        /* Floating WhatsApp Action */
+        .floating-wa-btn {
+            position: fixed;
+            bottom: 22px;
+            right: 18px;
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.5);
+            z-index: 997;
+            text-decoration: none;
+            animation: pulse-wa 2s infinite;
+        }
+
+        @keyframes pulse-wa {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); box-shadow: 0 10px 30px rgba(16, 185, 129, 0.7); }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .footer-seal {
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.4);
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--cyan-primary);
+        }
+
+        .footer-en {
+            font-size: 0.7rem;
+            font-weight: 900;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-sub {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        /* Live Activity Toast */
+        .live-fomo-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 14px;
+            background: rgba(6, 12, 24, 0.98);
+            border: 1.5px solid var(--cyan-primary);
+            border-radius: 18px;
+            padding: 9px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.95);
+            z-index: 998;
+            max-width: 310px;
+            width: calc(100% - 95px);
+            opacity: 0;
+            transform: translateY(22px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        .live-fomo-toast.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .fomo-top-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .fomo-tag-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #00f2fe;
+        }
+
+        .fomo-top-header .fomo-live-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ef4444;
+            animation: pulse-dot 1s infinite;
+        }
+
+        .fomo-time {
+            color: #94a3b8;
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .fomo-body {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fomo-icon-tag {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: rgba(0, 242, 254, 0.12);
+            border: 1.5px solid var(--cyan-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan-primary);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .fomo-text-content {
+            color: #ffd000;
+            font-size: 0.8rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .fomo-text-content .fomo-name { font-weight: 900; color: #ffffff; }
+        .fomo-text-content .fomo-bold { font-weight: 900; color: var(--neon-green); }
+        .fomo-text-content .fomo-site { color: var(--cyan-primary); font-weight: 800; }
+    </style>
+    <!-- ====================================================================
+         WINZONE PREMIUM LAYER  ·  ADDITIVE ENHANCEMENT PACK (v1.0)
+         Nothing above this point is modified. Everything below is layered
+         on top: metadata, performance hints and a pure-CSS polish sheet.
+         ==================================================================== -->
+
+    <meta name="description" content="WINZONE Official Directory — verified sports &amp; gaming platforms with instant auto deposit, 24/7 manual VIP support and 60-second UPI, GPay, PhonePe &amp; Paytm withdrawals.">
+    <meta name="theme-color" content="#02050e">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Social share cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WINZONE">
+    <meta property="og:title" content="WINZONE | Official Sports &amp; Gaming Network">
+    <meta property="og:description" content="Top verified platforms · Instant auto deposit · 60-second withdrawals · 24/7 official WhatsApp support.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WINZONE | Official Sports &amp; Gaming Network">
+    <meta name="twitter:description" content="Top verified platforms · Instant auto deposit · 60-second withdrawals · 24/7 official WhatsApp support.">
+
+    <!-- Performance: warm up the third-party origins already in use above -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://images.unsplash.com">
+
+    <!-- Inline SVG favicon (no extra request) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300f2fe'/%3E%3Cstop offset='1' stop-color='%23ffb703'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2302050e'/%3E%3Cpath d='M12 18 L21 46 L32 28 L43 46 L52 18' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <style id="winzone-premium-layer">
+        /* ============================================================
+           0. GLOBAL FEEL  —  scrolling, selection, scrollbar, focus
+           ============================================================ */
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #12405c #02050e;
+        }
+
+        ::selection { background: rgba(0, 242, 254, 0.28); color: #ffffff; }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #02050e; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #0b3b55, #10462f);
+            border: 2px solid #02050e;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #00f2fe, #10b981); }
+
+        a:focus-visible,
+        button:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid var(--cyan-primary);
+            outline-offset: 3px;
+            border-radius: 14px;
+        }
+
+        body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+
+        /* ============================================================
+           1. CINEMATIC AMBIENCE  —  aurora orbs, film grain, vignette
+           ============================================================ */
+        .wz-aurora {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .wz-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            will-change: transform;
+        }
+
+        .wz-orb-1 {
+            width: 340px; height: 340px;
+            top: -90px; left: -110px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.34) 0%, transparent 70%);
+            animation: wz-drift-a 19s ease-in-out infinite alternate;
+        }
+
+        .wz-orb-2 {
+            width: 360px; height: 360px;
+            right: -120px; bottom: 8%;
+            background: radial-gradient(circle, rgba(255, 183, 3, 0.28) 0%, transparent 70%);
+            animation: wz-drift-b 23s ease-in-out infinite alternate;
+        }
+
+        .wz-orb-3 {
+            width: 300px; height: 300px;
+            left: 30%; top: 42%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.20) 0%, transparent 70%);
+            animation: wz-drift-c 27s ease-in-out infinite alternate;
+        }
+
+        @keyframes wz-drift-a {
+            0%   { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(70px, 90px, 0) scale(1.18); }
+        }
+        @keyframes wz-drift-b {
+            0%   { transform: translate3d(0, 0, 0) scale(1.05); }
+            100% { transform: translate3d(-80px, -70px, 0) scale(0.9); }
+        }
+        @keyframes wz-drift-c {
+            0%   { transform: translate3d(-40px, 0, 0) scale(0.95); }
+            100% { transform: translate3d(50px, -60px, 0) scale(1.2); }
+        }
+
+        .wz-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            box-shadow: inset 0 0 220px 70px rgba(0, 0, 0, 0.8);
+            background-image:
+                radial-gradient(ellipse at 50% -10%, rgba(0, 242, 254, 0.10), transparent 55%),
+                radial-gradient(ellipse at 50% 110%, rgba(255, 183, 3, 0.07), transparent 55%);
+        }
+
+        .wz-grain::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ============================================================
+           2. SCROLL PROGRESS RAIL  (sits right under the ticker)
+           ============================================================ */
+        .wz-progress {
+            position: fixed;
+            top: 38px; left: 0;
+            width: 100%;
+            height: 3px;
+            z-index: 9998;
+            pointer-events: none;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .wz-progress-fill {
+            display: block;
+            height: 100%;
+            width: 0%;
+            border-radius: 0 4px 4px 0;
+            background: linear-gradient(90deg, #00f2fe, #10b981 45%, #ffb703);
+            box-shadow: 0 0 14px rgba(0, 242, 254, 0.75);
+            transition: width 0.12s linear;
+        }
+
+        /* ============================================================
+           3. TICKER  —  soft edge fade + depth
+           ============================================================ */
+        .top-running-bar {
+            background: linear-gradient(90deg, #050c19 0%, #08182e 50%, #050c19 100%);
+            backdrop-filter: blur(6px);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        }
+
+        .highlight-tag { box-shadow: 0 0 12px rgba(0, 242, 254, 0.18); }
+
+        /* ============================================================
+           4. LOADER  —  ring pulse, grain, gradient wordmark
+           ============================================================ */
+        #pageLoader::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        #pageLoader::after {
+            content: '';
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            max-width: 118vw;
+            max-height: 118vw;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 242, 254, 0.14);
+            box-shadow: inset 0 0 140px rgba(0, 242, 254, 0.10);
+            pointer-events: none;
+            animation: wz-loader-ring 3.4s ease-in-out infinite;
+        }
+
+        @keyframes wz-loader-ring {
+            0%, 100% { transform: scale(0.86); opacity: 0.35; }
+            50%      { transform: scale(1.04); opacity: 0.9; }
+        }
+
+        .loader-brand {
+            background: linear-gradient(120deg, #ffffff 20%, #00f2fe 55%, #ffd700 90%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: wz-text-sheen 5s linear infinite;
+        }
+
+        .loader-sub { animation: wz-fade-soft 2.2s ease-in-out infinite; }
+
+        @keyframes wz-fade-soft {
+            0%, 100% { opacity: 0.55; }
+            50%      { opacity: 1; }
+        }
+
+        /* ============================================================
+           5. HEADER  —  living gradient wordmark, logo bloom
+           ============================================================ */
+        .header h1 {
+            background-size: 220% auto;
+            animation: wz-text-sheen 7s linear infinite;
+            filter: drop-shadow(0 8px 26px rgba(0, 242, 254, 0.22));
+        }
+
+        @keyframes wz-text-sheen {
+            0%   { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        .header-logo-box {
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .header-logo-box:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 242, 254, 0.85);
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.9), 0 0 26px rgba(0, 242, 254, 0.25);
+        }
+
+        .since-badge, .top-badge, .rating-pill { backdrop-filter: blur(6px); }
+
+        .rating-pill-top span { letter-spacing: 1px; text-shadow: 0 0 10px rgba(255, 183, 3, 0.6); color: var(--gold-primary); }
+
+        /* ============================================================
+           6. TRUST STRIP + PAYMENT STRIP  —  glass & micro-hover
+           ============================================================ */
+        .trust-guarantee-bar,
+        .payment-methods-strip {
+            background: linear-gradient(180deg, rgba(9, 17, 33, 0.92), rgba(5, 10, 21, 0.92));
+            backdrop-filter: blur(8px) saturate(130%);
+        }
+
+        .trust-item { transition: transform 0.3s ease; }
+        .trust-item:hover { transform: translateY(-2px); }
+        .trust-item i { transition: transform 0.3s ease, filter 0.3s ease; }
+        .trust-item:hover i { transform: scale(1.14); filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.7)); }
+
+        .payment-item { transition: transform 0.25s ease, color 0.25s ease; }
+        .payment-item:hover { transform: translateY(-2px); }
+        .payment-item:hover i { filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.7)); }
+
+        /* ============================================================
+           7. FILTER PILLS  —  tactile states + ripple host
+           ============================================================ */
+        .filter-pill {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, color 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .filter-pill:hover {
+            color: #cbd5e1;
+            border-color: rgba(0, 242, 254, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .filter-pill.active {
+            background: linear-gradient(135deg, #0d2137 0%, #101c33 100%);
+        }
+
+        .filter-pill.active::after {
+            content: '';
+            position: absolute;
+            left: 50%; bottom: 4px;
+            transform: translateX(-50%);
+            width: 24px; height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #00f2fe, #10b981);
+            box-shadow: 0 0 8px rgba(0, 242, 254, 0.9);
+        }
+
+        .filter-pill:active { transform: scale(0.97); }
+
+        /* ============================================================
+           8. SECTION LABELS  —  slow light sweep
+           ============================================================ */
+        .section-label {
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+        }
+
+        .section-label::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.10) 45%, transparent 65%);
+            transform: translateX(-120%);
+            animation: wz-sweep 5s ease-in-out infinite;
+        }
+
+        @keyframes wz-sweep {
+            0%       { transform: translateX(-120%); }
+            55%,100% { transform: translateX(120%); }
+        }
+
+        /* ============================================================
+           9. PLATFORM CARDS  —  glass edge, cursor spotlight, 3D tilt
+           ============================================================ */
+        .card-wrapper {
+            transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-wrapper.auto-card-wrapper:hover {
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 242, 254, 0.6);
+        }
+
+        .card-wrapper.manual-card-wrapper:hover {
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.95), 0 0 34px rgba(255, 183, 3, 0.6);
+        }
+
+        .card {
+            --wz-mx: 50%;
+            --wz-my: 0%;
+            background:
+                radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.045), transparent 60%),
+                var(--card-inner-bg);
+        }
+
+        /* hairline glass highlight along the top edge */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 16px; right: 16px;
+            height: 1px;
+            z-index: 3;
+            pointer-events: none;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        }
+
+        /* cursor-tracking spotlight */
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 19px;
+            z-index: 3;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            background: radial-gradient(300px circle at var(--wz-mx) var(--wz-my), rgba(255, 255, 255, 0.07), transparent 62%);
+        }
+
+        .card-wrapper:hover .card::after { opacity: 1; }
+
+        .logo-box::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -70%;
+            width: 45%; height: 100%;
+            pointer-events: none;
+            transform: skewX(-20deg);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.13), transparent);
+            animation: wz-logo-sweep 6s ease-in-out infinite;
+        }
+
+        @keyframes wz-logo-sweep {
+            0%       { left: -70%; }
+            50%,100% { left: 130%; }
+        }
+
+        .site-title {
+            background: linear-gradient(180deg, #ffffff, #cfe9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge { backdrop-filter: blur(4px); }
+
+        .corner-ribbon { letter-spacing: 0.3px; }
+
+        /* graceful monogram if a logo file is missing */
+        .wz-logo-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            width: 100%;
+            padding: 4px;
+        }
+
+        .wz-logo-fallback b {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            line-height: 1;
+            background: linear-gradient(135deg, #ffffff 20%, #00f2fe 60%, #ffd700 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .wz-logo-fallback span {
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        /* ============================================================
+           10. CTA BUTTONS  —  lift, icon nudge, ripple
+           ============================================================ */
+        .btn-play { transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease; }
+        .btn-play:hover { transform: translateY(-1px); filter: brightness(1.08); }
+        .btn-play .btn-icon-box { transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1); }
+        .btn-play:hover .btn-icon-box { transform: translateX(3px) scale(1.05); }
+        .btn-play:active { transform: scale(0.97); }
+
+        .btn-play-wrapper { transition: box-shadow 0.3s ease; }
+        .auto-btn-wrapper:hover { box-shadow: 0 8px 26px rgba(0, 242, 254, 0.45); }
+        .manual-btn-wrapper:hover { box-shadow: 0 8px 26px rgba(255, 183, 3, 0.45); }
+
+        .wz-ripple {
+            position: absolute;
+            z-index: 4;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 70%);
+            animation: wz-ripple-out 0.65s ease-out forwards;
+        }
+
+        @keyframes wz-ripple-out {
+            to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+
+        /* ============================================================
+           11. LIVE STATS  —  no-jitter numerals + tick flash
+           ============================================================ */
+        .stat-card {
+            background: linear-gradient(180deg, rgba(9, 17, 33, 0.95), rgba(5, 10, 21, 0.95));
+            transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 242, 254, 0.32);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 20px rgba(0, 242, 254, 0.12);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+            font-feature-settings: "tnum" 1;
+            transition: color 0.35s ease, text-shadow 0.35s ease;
+        }
+
+        .stat-number.wz-tick {
+            color: #eafcff;
+            text-shadow: 0 0 14px rgba(0, 242, 254, 0.55);
+        }
+
+        .stat-card i { transition: transform 0.3s ease; }
+        .stat-card:hover i { transform: scale(1.12) translateY(-1px); }
+
+        /* ============================================================
+           12. WHATSAPP TEAMS  —  shine sweep + hover depth
+           ============================================================ */
+        .team-card { position: relative; }
+
+        .team-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -60%;
+            width: 40%; height: 100%;
+            pointer-events: none;
+            transform: skewX(-18deg);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.10), transparent);
+            transition: left 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
+        }
+
+        .team-card-wrapper:hover .team-card::after { left: 125%; }
+
+        .team-card-wrapper {
+            transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.3s ease;
+        }
+
+        .team-card-wrapper:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.85), 0 0 22px rgba(16, 185, 129, 0.28);
+        }
+
+        .team-icon-box { transition: transform 0.3s ease; }
+        .team-card-wrapper:hover .team-icon-box { transform: rotate(-6deg) scale(1.06); }
+        .team-btn-action { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .team-card-wrapper:hover .team-btn-action { transform: translateX(2px); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.6); }
+
+        /* ============================================================
+           13. FLOATING ACTIONS  —  sonar rings + back-to-top
+           ============================================================ */
+        .floating-wa-btn::before,
+        .floating-wa-btn::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            border: 2px solid rgba(16, 185, 129, 0.55);
+            pointer-events: none;
+            animation: wz-sonar 2.8s ease-out infinite;
+        }
+
+        .floating-wa-btn::after { animation-delay: 1.4s; }
+
+        @keyframes wz-sonar {
+            0%   { transform: scale(1); opacity: 0.75; }
+            100% { transform: scale(1.95); opacity: 0; }
+        }
+
+        .wz-top {
+            position: fixed;
+            right: 18px;
+            bottom: 88px;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 242, 254, 0.45);
+            background: rgba(8, 15, 29, 0.9);
+            backdrop-filter: blur(10px);
+            color: var(--cyan-primary);
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 996;
+            opacity: 0;
+            transform: translateY(14px) scale(0.9);
+            pointer-events: none;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8);
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.3s ease;
+        }
+
+        .wz-top.wz-show { opacity: 1; transform: none; pointer-events: auto; }
+        .wz-top:hover { box-shadow: 0 8px 26px rgba(0, 242, 254, 0.35); transform: translateY(-2px); }
+        .wz-top:active { transform: scale(0.94); }
+
+        /* ============================================================
+           14. LIVE TOAST  —  frosted glass
+           ============================================================ */
+        .live-fomo-toast {
+            background: linear-gradient(180deg, rgba(8, 16, 32, 0.95), rgba(4, 9, 20, 0.97));
+            backdrop-filter: blur(12px) saturate(140%);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.95), 0 0 24px rgba(0, 242, 254, 0.18);
+        }
+
+        /* ============================================================
+           15. SCROLL REVEAL  (classes are added by the enhancement JS,
+               so content stays fully visible if JS is unavailable)
+           ============================================================ */
+        .wz-rv {
+            opacity: 0;
+            transform: translateY(26px) scale(0.985);
+            filter: blur(7px);
+            transition:
+                opacity 0.75s cubic-bezier(0.2, 0.7, 0.3, 1),
+                transform 0.75s cubic-bezier(0.2, 0.7, 0.3, 1),
+                filter 0.75s ease;
+            transition-delay: var(--wz-d, 0ms);
+            will-change: opacity, transform;
+        }
+
+        .wz-rv.wz-in { opacity: 1; transform: none; filter: none; }
+
+        /* ============================================================
+           16. BATTERY SAVER  —  freeze decorative motion when hidden
+           ============================================================ */
+        html.wz-idle .top-running-content,
+        html.wz-idle .card-wrapper::before,
+        html.wz-idle .btn-play::before,
+        html.wz-idle .vip-card::after,
+        html.wz-idle .floating-wa-btn,
+        html.wz-idle .floating-wa-btn::before,
+        html.wz-idle .floating-wa-btn::after,
+        html.wz-idle .section-label::after,
+        html.wz-idle .logo-box::after,
+        html.wz-idle .wz-orb { animation-play-state: paused; }
+
+        /* ============================================================
+           17. LARGE SCREENS  —  the strip becomes a proper showroom
+           ============================================================ */
+        @media (min-width: 1024px) {
+            body { padding: 4.6rem 2rem 4.5rem; }
+
+            .header,
+            .trust-guarantee-bar,
+            .container,
+            .payment-methods-strip,
+            .live-stats-wrapper,
+            .teams-section { max-width: 900px; }
+
+            .interactive-filter-nav { max-width: 560px; }
+
+            .container {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: start;
+                gap: 1.6rem;
+            }
+
+            .section-label { grid-column: 1 / -1; }
+
+            .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+            .payment-icons-row { max-width: 640px; margin: 0 auto; }
+
+            .teams-section {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .teams-header { grid-column: 1 / -1; }
+
+            .header h1 { font-size: 3rem; }
+            .header-logo-box { width: 260px; height: 104px; }
+            .header-logo-box img { max-height: 88px; }
+            .trust-item-title { font-size: 0.74rem; }
+            .trust-item-sub { font-size: 0.68rem; }
+            .stat-number { font-size: 1.15rem; }
+        }
+
+        @media (min-width: 1440px) {
+            .header,
+            .trust-guarantee-bar,
+            .container,
+            .payment-methods-strip,
+            .live-stats-wrapper,
+            .teams-section { max-width: 980px; }
+        }
+
+        /* ============================================================
+           18. SMALL PHONES  —  keep everything comfortably readable
+           ============================================================ */
+        @media (max-width: 380px) {
+            .header h1 { font-size: 2rem; }
+            .filter-pill { font-size: 0.68rem; padding: 8px 4px; }
+            .team-btn-action { font-size: 0.68rem; padding: 9px 10px; }
+            .team-title { font-size: 0.88rem; }
+            .logo-box, .header-logo-box { width: 100%; max-width: 220px; }
+            .live-fomo-toast { width: calc(100% - 88px); padding: 8px 11px; }
+            .wz-top { width: 42px; height: 42px; bottom: 84px; }
+        }
+
+        /* ============================================================
+           19. ACCESSIBILITY  —  honour reduced-motion preferences
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+
+            .wz-rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+            .wz-orb, .wz-grain::after { display: none; }
+        }
+
+        /* ============================================================
+           20. PRINT  —  clean, ink-friendly directory sheet
+           ============================================================ */
+        @media print {
+            .wz-aurora, .wz-grain, .wz-progress, .wz-top,
+            .top-running-bar, .bg-stadium, #fallingCashCanvas,
+            .live-fomo-toast, .floating-wa-btn, #pageLoader { display: none !important; }
+
+            body { padding: 0; background: #ffffff; color: #000000; }
+            .card-wrapper, .team-card-wrapper { box-shadow: none; page-break-inside: avoid; }
+        }
+    </style>
+
+    <!-- Scripting unavailable: the intro overlay is dismissed by the controller,
+         so without JS it would never clear. Reveal the directory immediately. -->
+    <noscript>
+        <style>
+            #pageLoader { display: none !important; }
+            .wz-progress, .wz-top { display: none !important; }
+        </style>
+    </noscript>
+</head>
+<body>
+
+    <!-- 3D CASINO PLAYING CARDS LOADER -->
+    <div id="pageLoader">
+        <div class="cards-stage">
+            <div class="deck-aura"></div>
+            
+            <div class="vip-card card-spades">
+                <div class="card-val suit-spades">A<br>&spades;</div>
+                <div class="card-center-suit suit-spades">&spades;</div>
+                <div class="card-val bottom-val suit-spades">A<br>&spades;</div>
+            </div>
+
+            <div class="vip-card card-diamonds">
+                <div class="card-val suit-diamonds">A<br>&diams;</div>
+                <div class="card-center-suit suit-diamonds">&diams;</div>
+                <div class="card-val bottom-val suit-diamonds">A<br>&diams;</div>
+            </div>
+
+            <div class="vip-card card-hearts">
+                <div class="card-val suit-hearts">A<br>&hearts;</div>
+                <div class="card-center-suit suit-hearts">&hearts;</div>
+                <div class="card-val bottom-val suit-hearts">A<br>&hearts;</div>
+            </div>
+        </div>
+
+        <div class="loader-brand">WINZONE</div>
+        <div class="loader-bar-wrap">
+            <div class="loader-bar-fill"></div>
+        </div>
+        <div class="loader-sub">Loading platforms, please wait...</div>
+    </div>
+
+    <!-- Top Running Marquee -->
+    <div class="top-running-bar">
+        <div class="top-running-content">
+            <span>⚡ INSTANT ONLINE CRICKET ID • <span class="highlight-tag">🎁 WELCOME BONUS 10%</span> • <span class="highlight-tag">🔥 EVERY DEPOSIT 5% BONUS</span> • 💸 24/7 INSTANT WITHDRAWAL VIA UPI, GPAY & PAYTM • ⚡</span>
+            <span>⚡ INSTANT ONLINE CRICKET ID • <span class="highlight-tag">🎁 WELCOME BONUS 10%</span> • <span class="highlight-tag">🔥 EVERY DEPOSIT 5% BONUS</span> • 💸 24/7 INSTANT WITHDRAWAL VIA UPI, GPAY & PAYTM • ⚡</span>
+        </div>
+    </div>
+
+    <!-- Ambient Stadium Background -->
+    <div class="bg-stadium"></div>
+
+    <!-- Falling Cash Particles -->
+    <canvas id="fallingCashCanvas"></canvas>
+
+    <!-- Social Proof Toast -->
+    <div id="liveFomoPopup" class="live-fomo-toast">
+        <div class="fomo-top-header">
+            <div class="fomo-tag-left">
+                <span class="fomo-live-dot"></span> LIVE FEED
+            </div>
+            <div class="fomo-time" id="fomoTimestamp">Just now</div>
+        </div>
+        <div class="fomo-body">
+            <div class="fomo-icon-tag" id="fomoIconBox">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div class="fomo-text-content" id="fomoTextMsg"></div>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <div class="header">
+        <div class="header-logo-box">
+            <img src="main-logo.png" alt="Winzone Main Logo">
+        </div>
+
+        <div class="since-badge">
+            <i class="fa-solid fa-award"></i> SINCE 2015 &bull; VERIFIED PLATFORM
+        </div>
+
+        <div class="top-badge">
+            <div class="top-badge-en"><i class="fa-solid fa-crown"></i> OFFICIAL DIRECTORY</div>
+        </div>
+
+        <h1>WINZONE</h1>
+        <div class="subtitle-text">TOP VERIFIED SPORTS & GAMING PLATFORMS</div>
+
+        <div class="rating-pill">
+            <div class="rating-pill-top">
+                <span>★★★★★</span> VIP RATED 4.9/5
+            </div>
+            <div class="rating-pill-bottom">Trusted by 18,500+ Active Players</div>
+        </div>
+    </div>
+
+    <!-- Trust Strip -->
+    <div class="trust-guarantee-bar">
+        <div class="trust-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span class="trust-item-title">100% VERIFIED</span>
+            <span class="trust-item-sub">Official Portals</span>
+        </div>
+        <div class="trust-item">
+            <i class="fa-solid fa-lock"></i>
+            <span class="trust-item-title">256-BIT SSL</span>
+            <span class="trust-item-sub">Safe & Secure</span>
+        </div>
+        <div class="trust-item">
+            <i class="fa-solid fa-bolt"></i>
+            <span class="trust-item-title">FAST PAYOUT</span>
+            <span class="trust-item-sub">Instant 60s Cashout</span>
+        </div>
+    </div>
+
+    <!-- Interactive Filter Nav Tabs -->
+    <div class="interactive-filter-nav">
+        <button type="button" class="filter-pill active" onclick="filterPlatforms('all', this)">ALL SITES</button>
+        <button type="button" class="filter-pill" onclick="filterPlatforms('auto', this)">⚡ AUTO DEPOSIT</button>
+        <button type="button" class="filter-pill" onclick="filterPlatforms('manual', this)">👑 VIP MANUAL</button>
+    </div>
+
+    <!-- Platform Cards Container -->
+    <div class="container">
+        
+        <!-- AUTO DEPOSIT SITES SECTION HEADER -->
+        <div class="section-label auto-label" id="sec-auto-header">
+            <i class="fa-solid fa-bolt-lightning"></i> ⚡ 24/7 INSTANT AUTO DEPOSIT PLATFORMS
+        </div>
+
+        <!-- Platform 1: Winzone444.win -->
+        <div class="card-wrapper auto-card-wrapper platform-card" data-category="auto">
+            <div class="card">
+                <div class="card-header-bar">
+                    <span class="corner-ribbon auto-ribbon"><i class="fa-solid fa-bolt"></i> AUTO ⚡ INSTANT</span>
+                    <span class="live-tag"><span class="live-dot"></span><span class="live-text-en">ONLINE</span></span>
+                </div>
+                <div class="logo-box">
+                    <img src="winzone444.png" alt="Winzone444 Logo" class="winzone-img">
+                </div>
+                <div class="site-title">Winzone444.win</div>
+                <div class="badge auto-badge">
+                    <i class="fa-solid fa-bolt" style="color: var(--cyan-primary);"></i>
+                    <div class="badge-content">
+                        <span class="badge-title">Instant Auto Deposit</span>
+                        <span class="badge-sub">Fast Automated 60-Second Cashout</span>
+                    </div>
+                </div>
+                <div class="btn-play-wrapper auto-btn-wrapper">
+                    <a href="https://Winzone444.win" target="_blank" rel="noopener noreferrer" class="btn-play auto-btn">
+                        <div class="btn-text-group">
+                            <span class="btn-main-text">INSTANT PLAY</span>
+                            <span class="btn-sub-text">Play Live Now</span>
+                        </div>
+                        <div class="btn-icon-box">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platform 2: Candy444.com -->
+        <div class="card-wrapper auto-card-wrapper platform-card" data-category="auto">
+            <div class="card">
+                <div class="card-header-bar">
+                    <span class="corner-ribbon auto-ribbon"><i class="fa-solid fa-bolt"></i> AUTO ⚡ INSTANT</span>
+                    <span class="live-tag"><span class="live-dot"></span><span class="live-text-en">ONLINE</span></span>
+                </div>
+                <div class="logo-box">
+                    <img src="candy444.png" alt="Candy444 Logo">
+                </div>
+                <div class="site-title">Candy444.com</div>
+                <div class="badge auto-badge">
+                    <i class="fa-solid fa-bolt" style="color: var(--cyan-primary);"></i>
+                    <div class="badge-content">
+                        <span class="badge-title">Instant Auto Deposit</span>
+                        <span class="badge-sub">Fast Automated 60-Second Cashout</span>
+                    </div>
+                </div>
+                <div class="btn-play-wrapper auto-btn-wrapper">
+                    <a href="https://Candy444.com" target="_blank" rel="noopener noreferrer" class="btn-play auto-btn">
+                        <div class="btn-text-group">
+                            <span class="btn-main-text">INSTANT PLAY</span>
+                            <span class="btn-sub-text">Play Live Now</span>
+                        </div>
+                        <div class="btn-icon-box">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- MANUAL DEPOSIT SITES SECTION HEADER -->
+        <div class="section-label manual-label" id="sec-manual-header">
+            <i class="fa-solid fa-wallet"></i> 👑 VIP MANUAL DEPOSIT & WITHDRAWAL PLATFORMS
+        </div>
+
+        <!-- Platform 3: Winzone444.com -->
+        <div class="card-wrapper manual-card-wrapper platform-card" data-category="manual">
+            <div class="card">
+                <div class="card-header-bar">
+                    <span class="corner-ribbon manual-ribbon"><i class="fa-solid fa-crown"></i> VIP ⚡ MANUAL</span>
+                    <span class="live-tag"><span class="live-dot"></span><span class="live-text-en">ONLINE</span></span>
+                </div>
+                <div class="logo-box">
+                    <img src="winzone444.png" alt="Winzone444 Logo" class="winzone-img">
+                </div>
+                <div class="site-title">Winzone444.com</div>
+                <div class="badge manual-badge">
+                    <i class="fa-solid fa-wallet" style="color: var(--gold-primary);"></i>
+                    <div class="badge-content">
+                        <span class="badge-title">Manual Deposit & Withdrawal</span>
+                        <span class="badge-sub">24/7 Verified VIP Helpline Support</span>
+                    </div>
+                </div>
+                <div class="btn-play-wrapper manual-btn-wrapper">
+                    <a href="https://Winzone444.com" target="_blank" rel="noopener noreferrer" class="btn-play manual-btn">
+                        <div class="btn-text-group">
+                            <span class="btn-main-text">VISIT SITE</span>
+                            <span class="btn-sub-text">Official VIP Portal</span>
+                        </div>
+                        <div class="btn-icon-box">
+                            <i class="fa-solid fa-angles-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platform 4: Dreamz444.club -->
+        <div class="card-wrapper manual-card-wrapper platform-card" data-category="manual">
+            <div class="card">
+                <div class="card-header-bar">
+                    <span class="corner-ribbon manual-ribbon"><i class="fa-solid fa-crown"></i> VIP ⚡ MANUAL</span>
+                    <span class="live-tag"><span class="live-dot"></span><span class="live-text-en">ONLINE</span></span>
+                </div>
+                <div class="logo-box">
+                    <img src="dreamz444.png" alt="Dreamz444 Logo">
+                </div>
+                <div class="site-title">Dreamz444.club</div>
+                <div class="badge manual-badge">
+                    <i class="fa-solid fa-wallet" style="color: var(--gold-primary);"></i>
+                    <div class="badge-content">
+                        <span class="badge-title">Manual Deposit & Withdrawal</span>
+                        <span class="badge-sub">24/7 Verified VIP Helpline Support</span>
+                    </div>
+                </div>
+                <div class="btn-play-wrapper manual-btn-wrapper">
+                    <a href="https://Dreamz444.club" target="_blank" rel="noopener noreferrer" class="btn-play manual-btn">
+                        <div class="btn-text-group">
+                            <span class="btn-main-text">VISIT SITE</span>
+                            <span class="btn-sub-text">Official VIP Portal</span>
+                        </div>
+                        <div class="btn-icon-box">
+                            <i class="fa-solid fa-angles-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platform 5: Garuda7777.co -->
+        <div class="card-wrapper manual-card-wrapper platform-card" data-category="manual">
+            <div class="card">
+                <div class="card-header-bar">
+                    <span class="corner-ribbon manual-ribbon"><i class="fa-solid fa-crown"></i> VIP ⚡ MANUAL</span>
+                    <span class="live-tag"><span class="live-dot"></span><span class="live-text-en">ONLINE</span></span>
+                </div>
+                <div class="logo-box">
+                    <img src="garuda7777.png" alt="Garuda7777 Logo">
+                </div>
+                <div class="site-title">garuda7777.co</div>
+                <div class="badge manual-badge">
+                    <i class="fa-solid fa-wallet" style="color: var(--gold-primary);"></i>
+                    <div class="badge-content">
+                        <span class="badge-title">Manual Deposit & Withdrawal</span>
+                        <span class="badge-sub">24/7 Verified VIP Helpline Support</span>
+                    </div>
+                </div>
+                <div class="btn-play-wrapper manual-btn-wrapper">
+                    <a href="https://garuda7777.co" target="_blank" rel="noopener noreferrer" class="btn-play manual-btn">
+                        <div class="btn-text-group">
+                            <span class="btn-main-text">VISIT SITE</span>
+                            <span class="btn-sub-text">Official VIP Portal</span>
+                        </div>
+                        <div class="btn-icon-box">
+                            <i class="fa-solid fa-angles-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platform 6: Royal444.vip -->
+        <div class="card-wrapper manual-card-wrapper platform-card" data-category="manual">
+            <div class="card">
+                <div class="card-header-bar">
+                    <span class="corner-ribbon manual-ribbon"><i class="fa-solid fa-crown"></i> VIP ⚡ MANUAL</span>
+                    <span class="live-tag"><span class="live-dot"></span><span class="live-text-en">ONLINE</span></span>
+                </div>
+                <div class="logo-box">
+                    <img src="royal444.png" alt="Royal444 Logo">
+                </div>
+                <div class="site-title">Royal444.vip</div>
+                <div class="badge manual-badge">
+                    <i class="fa-solid fa-wallet" style="color: var(--gold-primary);"></i>
+                    <div class="badge-content">
+                        <span class="badge-title">Manual Deposit & Withdrawal</span>
+                        <span class="badge-sub">24/7 Verified VIP Helpline Support</span>
+                    </div>
+                </div>
+                <div class="btn-play-wrapper manual-btn-wrapper">
+                    <a href="https://Royal444.vip" target="_blank" rel="noopener noreferrer" class="btn-play manual-btn">
+                        <div class="btn-text-group">
+                            <span class="btn-main-text">VISIT SITE</span>
+                            <span class="btn-sub-text">Official VIP Portal</span>
+                        </div>
+                        <div class="btn-icon-box">
+                            <i class="fa-solid fa-angles-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Supported Payment Modes -->
+    <div class="payment-methods-strip">
+        <div class="payment-header">
+            <div class="payment-header-title"><i class="fa-solid fa-circle-check"></i> ACCEPTED PAYMENT MODES</div>
+            <div class="payment-header-sub">24/7 Instant Indian Banking, UPI & Wallets</div>
+        </div>
+        <div class="payment-icons-row">
+            <div class="payment-item"><i class="fa-solid fa-indian-rupee-sign"></i> UPI</div>
+            <div class="payment-item"><i class="fa-brands fa-google-pay"></i> GPay</div>
+            <div class="payment-item"><i class="fa-solid fa-mobile-screen-button"></i> PhonePe</div>
+            <div class="payment-item"><i class="fa-solid fa-wallet"></i> Paytm</div>
+        </div>
+    </div>
+
+    <!-- Live Stats -->
+    <div class="live-stats-wrapper">
+        <div class="stats-section-title">
+            <div class="stats-section-title-main">TRUSTED WINZONE PLATFORMS</div>
+            <div class="stats-section-title-sub">Real-Time Verified Payout Statistics</div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card winnings">
+                <i class="fa-solid fa-trophy"></i>
+                <div class="stat-number" id="val-winnings">₹12,58,134+</div>
+                <div class="stat-label-title">TOTAL WINNINGS</div>
+                <div class="stat-label-sub">Today's Total Payouts</div>
+            </div>
+            <div class="stat-card deposit">
+                <i class="fa-solid fa-money-bill-trend-up"></i>
+                <div class="stat-number" id="val-deposit">₹19,11,548+</div>
+                <div class="stat-label-title">TOTAL DEPOSITS</div>
+                <div class="stat-label-sub">Today's Total Processed</div>
+            </div>
+            <div class="stat-card withdraw">
+                <i class="fa-solid fa-circle-check"></i>
+                <div class="stat-number" id="val-withdraw">₹15,97,653+</div>
+                <div class="stat-label-title">WITHDRAWALS</div>
+                <div class="stat-label-sub">Instant 60s Settlement</div>
+            </div>
+            <div class="stat-card users">
+                <i class="fa-solid fa-id-card"></i>
+                <div class="stat-number" id="val-ids">3,301+</div>
+                <div class="stat-label-title">NEW VIP IDS</div>
+                <div class="stat-label-sub">Active Registrations</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Support Teams (Blank Links) -->
+    <div class="teams-section">
+        <div class="teams-header">
+            <div class="teams-header-main"><i class="fa-brands fa-whatsapp"></i> OFFICIAL 24/7 WHATSAPP TEAMS</div>
+            <div class="teams-header-sub">Direct official support helpline to claim your VIP ID</div>
+        </div>
+
+        <!-- Team 1 -->
+        <div class="team-card-wrapper">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="team-card">
+                <div class="team-left">
+                    <div class="team-icon-box">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="team-info">
+                        <div class="team-title">TEAM 1 <span class="team-pill">🟢 24/7 ONLINE</span></div>
+                        <div class="team-desc">New ID Creation & Self Helpline</div>
+                    </div>
+                </div>
+                <div class="team-btn-action">
+                    <span>GET YOUR ID</span> <i class="fa-solid fa-angles-right"></i>
+                </div>
+            </a>
+        </div>
+
+        <!-- Team 2 -->
+        <div class="team-card-wrapper">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="team-card">
+                <div class="team-left">
+                    <div class="team-icon-box">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="team-info">
+                        <div class="team-title">TEAM 2 <span class="team-pill">🟢 24/7 ONLINE</span></div>
+                        <div class="team-desc">Fast Deposit & High Withdrawal Support</div>
+                    </div>
+                </div>
+                <div class="team-btn-action">
+                    <span>GET YOUR ID</span> <i class="fa-solid fa-angles-right"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Action -->
+    <a href="#" target="_blank" rel="noopener noreferrer" class="floating-wa-btn" title="Instant WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div>
+            <span class="footer-seal"><i class="fa-solid fa-award"></i> OFFICIAL VERIFIED DIRECTORY • 100% SECURE</span>
+        </div>
+        <div class="footer-en">&copy; 2026 WINZONE DIRECTORY. ALL RIGHTS RESERVED.</div>
+        <div class="footer-sub">Official Winzone Sports Book Directory Network.</div>
+    </div>
+
+    <!-- JavaScript Controller -->
+    <script>
+        // 1. Interactive Filter Function
+        function filterPlatforms(category, btn) {
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.platform-card');
+            const autoHeader = document.getElementById('sec-auto-header');
+            const manualHeader = document.getElementById('sec-manual-header');
+
+            if (category === 'all') {
+                cards.forEach(card => { card.style.display = 'block'; });
+                if(autoHeader) autoHeader.style.display = 'flex';
+                if(manualHeader) manualHeader.style.display = 'flex';
+            } else if (category === 'auto') {
+                cards.forEach(card => {
+                    card.style.display = (card.getAttribute('data-category') === 'auto') ? 'block' : 'none';
+                });
+                if(autoHeader) autoHeader.style.display = 'flex';
+                if(manualHeader) manualHeader.style.display = 'none';
+            } else if (category === 'manual') {
+                cards.forEach(card => {
+                    card.style.display = (card.getAttribute('data-category') === 'manual') ? 'block' : 'none';
+                });
+                if(autoHeader) autoHeader.style.display = 'none';
+                if(manualHeader) manualHeader.style.display = 'flex';
+            }
+        }
+
+        // 2. Page Loader
+        window.addEventListener("load", function() {
+            setTimeout(function() {
+                const loader = document.getElementById("pageLoader");
+                if (loader) {
+                    loader.classList.add("loader-hidden");
+                    setTimeout(() => loader.remove(), 600);
+                }
+            }, 1400);
+        });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // 3. Dynamic Increment Counter
+            let winnings = 1258134;
+            let deposits = 1911548;
+            let withdrawals = 1597653;
+            let ids = 3301;
+
+            const elWinnings = document.getElementById("val-winnings");
+            const elDeposit = document.getElementById("val-deposit");
+            const elWithdraw = document.getElementById("val-withdraw");
+            const elIds = document.getElementById("val-ids");
+
+            function formatINR(val) { return "₹" + val.toLocaleString('en-IN') + "+"; }
+
+            setInterval(function() {
+                winnings += Math.floor(Math.random() * 300) + 80;
+                deposits += Math.floor(Math.random() * 450) + 120;
+                withdrawals += Math.floor(Math.random() * 400) + 100;
+                if (Math.random() > 0.3) ids += Math.floor(Math.random() * 2) + 1;
+
+                if(elWinnings) elWinnings.innerText = formatINR(winnings);
+                if(elDeposit) elDeposit.innerText = formatINR(deposits);
+                if(elWithdraw) elWithdraw.innerText = formatINR(withdrawals);
+                if(elIds) elIds.innerText = ids.toLocaleString('en-IN') + "+";
+            }, 1200);
+
+            // 4. Falling Cash Canvas
+            const canvas = document.getElementById('fallingCashCanvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let width = canvas.width = window.innerWidth;
+                let height = canvas.height = window.innerHeight;
+
+                window.addEventListener('resize', () => {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                });
+
+                const cashSymbols = ['$', '₹', '💵', '💎', '🪙', '$', '₹'];
+                const particles = [];
+                const particleCount = 28;
+
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        size: Math.random() * 12 + 14,
+                        speedY: Math.random() * 1.5 + 0.8,
+                        speedX: Math.sin(Math.random() * Math.PI) * 0.4,
+                        symbol: cashSymbols[Math.floor(Math.random() * cashSymbols.length)],
+                        opacity: Math.random() * 0.5 + 0.25
+                    });
+                }
+
+                function drawCash() {
+                    ctx.clearRect(0, 0, width, height);
+                    particles.forEach(p => {
+                        ctx.save();
+                        ctx.globalAlpha = p.opacity;
+                        ctx.font = `${p.size}px Montserrat, sans-serif`;
+                        ctx.fillStyle = '#ffd700';
+                        ctx.shadowColor = 'rgba(255, 215, 0, 0.7)';
+                        ctx.shadowBlur = 8;
+                        ctx.fillText(p.symbol, p.x, p.y);
+                        ctx.restore();
+
+                        p.y += p.speedY;
+                        p.x += Math.sin(p.y * 0.01) * 0.5;
+
+                        if (p.y > height) {
+                            p.y = -20;
+                            p.x = Math.random() * width;
+                        }
+                    });
+                    requestAnimationFrame(drawCash);
+                }
+                drawCash();
+            }
+
+            // 5. English Activity Feed Popups
+            const maleFirstNames = [
+                "Vikram", "Rahul", "Amit", "Rohit", "Rajesh", "Deepak", "Sachin", "Sourav", "Manish", "Rakesh",
+                "Vishal", "Sandeep", "Ajay", "Sanjay", "Vivek", "Nitin", "Gaurav", "Alok", "Varun", "Pradeep",
+                "Kunal", "Arjun", "Pankaj", "Karan", "Sunil", "Abhay", "Roshan", "Dev", "Suraj", "Anil"
+            ];
+            const lastInitials = ["S.", "K.", "M.", "B.", "G.", "D.", "P.", "R.", "V.", "T.", "J.", "N."];
+            const platforms = [
+                "Winzone444.win", "Candy444.com", "Winzone444.com",
+                "Dreamz444.club", "garuda7777.co", "Royal444.vip"
+            ];
+            
+            const popupEl = document.getElementById("liveFomoPopup");
+            const iconBoxEl = document.getElementById("fomoIconBox");
+            const msgEl = document.getElementById("fomoTextMsg");
+            const timeEl = document.getElementById("fomoTimestamp");
+
+            function getRandomItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+            function getRandomNumber(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+            function generateUniqueUser() {
+                let name = getRandomItem(maleFirstNames) + " " + getRandomItem(lastInitials);
+                let phonePrefix = getRandomItem(["98", "97", "96", "91", "89", "88", "82", "81", "79", "70", "62"]);
+                let phoneSuffix = ("0" + getRandomNumber(1, 99)).slice(-2);
+                let phone = `${phonePrefix}***${phoneSuffix}`;
+                return { name, phone };
+            }
+
+            function generateLiveActivity() {
+                const user = generateUniqueUser();
+                const platform = getRandomItem(platforms);
+                const isWithdrawal = Math.random() > 0.4;
+                let amt = isWithdrawal ? getRandomItem([15000, 25000, 35000, 50000, 75000, 110000]) : getRandomItem([5000, 8000, 10000, 20000, 30000]);
+
+                let contentHtml = isWithdrawal 
+                    ? `<span class="fomo-name">${user.name}</span> (${user.phone}) withdrew <span class="fomo-bold">₹${amt.toLocaleString('en-IN')}!</span> via <span class="fomo-site">${platform}</span>`
+                    : `<span class="fomo-name">${user.name}</span> (${user.phone}) deposited <span class="fomo-bold">₹${amt.toLocaleString('en-IN')}!</span> on <span class="fomo-site">${platform}</span>`;
+
+                iconBoxEl.innerHTML = isWithdrawal ? `<i class="fa-solid fa-trophy"></i>` : `<i class="fa-solid fa-bolt"></i>`;
+                msgEl.innerHTML = contentHtml;
+                timeEl.innerText = getRandomItem(["Just now", "2s ago", "Just now"]);
+
+                popupEl.classList.add("show");
+                setTimeout(() => { popupEl.classList.remove("show"); }, 4200);
+            }
+
+            function scheduleNextActivity() {
+                const nextInterval = getRandomNumber(6000, 9000);
+                setTimeout(() => {
+                    generateLiveActivity();
+                    scheduleNextActivity();
+                }, nextInterval);
+            }
+
+            setTimeout(() => {
+                generateLiveActivity();
+                scheduleNextActivity();
+            }, 2500);
+        });
+    </script>
+
+    <!-- ====================================================================
+         WINZONE PREMIUM LAYER  ·  ADDITIVE DOM
+         Purely decorative / assistive elements. The original markup above
+         is untouched; every element here is new and self-contained.
+         ==================================================================== -->
+
+    <!-- Cinematic ambience -->
+    <div class="wz-aurora" aria-hidden="true">
+        <span class="wz-orb wz-orb-1"></span>
+        <span class="wz-orb wz-orb-2"></span>
+        <span class="wz-orb wz-orb-3"></span>
+    </div>
+    <div class="wz-grain" aria-hidden="true"></div>
+
+    <!-- Reading progress rail -->
+    <div class="wz-progress" aria-hidden="true"><span class="wz-progress-fill" id="wzProgressFill"></span></div>
+
+    <!-- Back to top -->
+    <button type="button" class="wz-top" id="wzBackToTop" aria-label="Back to top" title="Back to top">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Search engines: who this page belongs to -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "WINZONE",
+        "alternateName": "WINZONE Official Directory",
+        "description": "Official directory of verified WINZONE sports and gaming platforms with instant auto deposit and 24/7 VIP manual support."
+    }
+    </script>
+
+    <!-- ====================================================================
+         WINZONE PREMIUM LAYER  ·  ADDITIVE JAVASCRIPT
+         Runs in its own scope. It never reassigns, wraps or overrides any
+         function, variable or listener declared in the controller above —
+         it only adds new behaviour, and every block fails safely on its own.
+         ==================================================================== -->
+    <script>
+    (function () {
+        "use strict";
+
+        var root = document.documentElement;
+        var reduceMotion = false;
+        try {
+            reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch (e) { /* no matchMedia support: keep motion on */ }
+
+        var finePointer = false;
+        try {
+            finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        } catch (e) { /* touch-first device assumed */ }
+
+        /* run a feature in isolation so one failure never blocks the rest */
+        function safely(fn) {
+            try { fn(); } catch (err) { /* enhancement only — never break the page */ }
+        }
+
+        function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+        function $all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+        /* ------------------------------------------------------------
+           1. SCROLL REVEAL  (staggered, self-cleaning)
+           ------------------------------------------------------------ */
+        var revealStarted = false;
+
+        function startReveal() {
+            if (revealStarted) { return; }
+            revealStarted = true;
+
+            if (reduceMotion || !('IntersectionObserver' in window)) { return; }
+
+            var groups = [
+                ['.header', 0],
+                ['.trust-guarantee-bar', 0],
+                ['.interactive-filter-nav', 0],
+                ['.section-label', 0],
+                ['.platform-card', 90],
+                ['.payment-methods-strip', 0],
+                ['.stats-section-title', 0],
+                ['.stat-card', 70],
+                ['.teams-header', 0],
+                ['.team-card-wrapper', 110],
+                ['.footer', 0]
+            ];
+
+            var targets = [];
+            groups.forEach(function (g) {
+                $all(g[0]).forEach(function (el, i) {
+                    if (el.classList.contains('wz-rv')) { return; }
+                    el.style.setProperty('--wz-d', Math.min(i * g[1], 360) + 'ms');
+                    el.classList.add('wz-rv');
+                    targets.push(el);
+                });
+            });
+
+            /* force a reflow so the hidden start state is registered */
+            void document.body.offsetHeight;
+
+            var shownCount = 0;
+
+            function show(el) {
+                shownCount++;
+                el.classList.add('wz-in');
+                /* strip the helper classes once played, leaving the DOM pristine */
+                window.setTimeout(function () {
+                    el.classList.remove('wz-rv', 'wz-in');
+                    el.style.removeProperty('--wz-d');
+                    el.style.removeProperty('will-change');
+                }, 1400);
+            }
+
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        show(entry.target);
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+            targets.forEach(function (el) { io.observe(el); });
+
+            /* safety net: if the observer never fired at all, unhide everything.
+               It deliberately checks shownCount so a reader who lingers at the
+               top of the page still gets the reveal as they scroll down. */
+            window.setTimeout(function () {
+                if (shownCount > 0) { return; }
+                targets.forEach(function (el) {
+                    if (el.classList.contains('wz-rv')) { show(el); }
+                });
+            }, 3500);
+        }
+
+        /* wait for the intro loader so the reveal is actually seen */
+        if (document.getElementById('pageLoader')) {
+            window.addEventListener('load', function () { window.setTimeout(startReveal, 1500); });
+            window.setTimeout(startReveal, 6500);
+        } else {
+            startReveal();
+        }
+
+        /* ------------------------------------------------------------
+           2. CARD SPOTLIGHT + SUBTLE 3D TILT  (desktop pointers only)
+           ------------------------------------------------------------ */
+        safely(function () {
+            if (!finePointer || reduceMotion) { return; }
+
+            $all('.card-wrapper').forEach(function (wrapper) {
+                var card = $('.card', wrapper);
+                if (!card) { return; }
+
+                var frame = null;
+
+                wrapper.addEventListener('pointermove', function (e) {
+                    if (frame) { return; }
+                    frame = window.requestAnimationFrame(function () {
+                        frame = null;
+                        var r = wrapper.getBoundingClientRect();
+                        if (!r.width || !r.height) { return; }
+                        var px = (e.clientX - r.left) / r.width;
+                        var py = (e.clientY - r.top) / r.height;
+
+                        card.style.setProperty('--wz-mx', (px * 100).toFixed(2) + '%');
+                        card.style.setProperty('--wz-my', (py * 100).toFixed(2) + '%');
+
+                        wrapper.style.transform =
+                            'perspective(900px) rotateX(' + ((0.5 - py) * 4.5).toFixed(2) + 'deg)' +
+                            ' rotateY(' + ((px - 0.5) * 5.5).toFixed(2) + 'deg) translateY(-4px)';
+                    });
+                }, { passive: true });
+
+                wrapper.addEventListener('pointerleave', function () {
+                    if (frame) { window.cancelAnimationFrame(frame); frame = null; }
+                    /* clearing the inline value hands control back to the original :hover rule */
+                    wrapper.style.transform = '';
+                });
+            });
+        });
+
+        /* ------------------------------------------------------------
+           3. RIPPLE FEEDBACK on primary tap targets
+           ------------------------------------------------------------ */
+        safely(function () {
+            if (reduceMotion) { return; }
+
+            function ripple(e, el) {
+                var r = el.getBoundingClientRect();
+                var size = Math.max(r.width, r.height) * 2;
+                var x = (typeof e.clientX === 'number' && e.clientX) ? e.clientX - r.left : r.width / 2;
+                var y = (typeof e.clientY === 'number' && e.clientY) ? e.clientY - r.top : r.height / 2;
+
+                var dot = document.createElement('span');
+                dot.className = 'wz-ripple';
+                dot.style.width = size + 'px';
+                dot.style.height = size + 'px';
+                dot.style.left = x + 'px';
+                dot.style.top = y + 'px';
+                el.appendChild(dot);
+                window.setTimeout(function () {
+                    if (dot.parentNode) { dot.parentNode.removeChild(dot); }
+                }, 700);
+            }
+
+            $all('.btn-play, .team-card, .filter-pill, .wz-top').forEach(function (el) {
+                el.addEventListener('pointerdown', function (e) { ripple(e, el); }, { passive: true });
+            });
+        });
+
+        /* ------------------------------------------------------------
+           4. TACTILE FEEDBACK on supported handsets
+           ------------------------------------------------------------ */
+        safely(function () {
+            if (!('vibrate' in navigator)) { return; }
+            $all('.btn-play, .team-card, .floating-wa-btn').forEach(function (el) {
+                el.addEventListener('pointerdown', function () {
+                    try { navigator.vibrate(8); } catch (e) { /* ignored */ }
+                }, { passive: true });
+            });
+        });
+
+        /* ------------------------------------------------------------
+           5. READING PROGRESS + BACK TO TOP
+           ------------------------------------------------------------ */
+        safely(function () {
+            var fill = document.getElementById('wzProgressFill');
+            var toTop = document.getElementById('wzBackToTop');
+            var ticking = false;
+
+            function update() {
+                ticking = false;
+                var scrolled = window.pageYOffset || root.scrollTop || 0;
+                var max = Math.max(1, (document.body.scrollHeight || 0) - window.innerHeight);
+                var pct = Math.max(0, Math.min(100, (scrolled / max) * 100));
+
+                if (fill) { fill.style.width = pct.toFixed(2) + '%'; }
+                if (toTop) { toTop.classList.toggle('wz-show', scrolled > 420); }
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+            }, { passive: true });
+            window.addEventListener('resize', update, { passive: true });
+            update();
+
+            if (toTop) {
+                toTop.addEventListener('click', function () {
+                    try {
+                        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+                    } catch (e) {
+                        window.scrollTo(0, 0);
+                    }
+                });
+            }
+        });
+
+        /* ------------------------------------------------------------
+           6. LIVE COUNTER TICK  —  flash the figure whenever it changes
+           ------------------------------------------------------------ */
+        safely(function () {
+            if (!('MutationObserver' in window) || reduceMotion) { return; }
+
+            $all('.stat-number').forEach(function (el) {
+                var timer = null;
+                var mo = new MutationObserver(function () {
+                    el.classList.add('wz-tick');
+                    window.clearTimeout(timer);
+                    timer = window.setTimeout(function () { el.classList.remove('wz-tick'); }, 420);
+                });
+                mo.observe(el, { childList: true, characterData: true, subtree: true });
+            });
+        });
+
+        /* ------------------------------------------------------------
+           7. IMAGE RESILIENCE  —  lazy decode + monogram fallback
+           ------------------------------------------------------------ */
+        safely(function () {
+            function fallbackFor(img) {
+                if (img.getAttribute('data-wz-fallback')) { return; }
+                img.setAttribute('data-wz-fallback', '1');
+
+                var box = img.parentNode;
+                if (!box) { return; }
+
+                var card = box.parentNode;
+                var titleEl = card ? card.querySelector('.site-title') : null;
+                var label = ((titleEl && titleEl.textContent) || img.getAttribute('alt') || 'WINZONE').trim();
+                var name = label.split('.')[0]
+                    .replace(/\s*main\s*logo\s*$/i, '')
+                    .replace(/\s*logo\s*$/i, '')
+                    .trim()
+                    .toUpperCase() || 'WINZONE';
+
+                var holder = document.createElement('div');
+                holder.className = 'wz-logo-fallback';
+                var strong = document.createElement('b');
+                strong.textContent = name;
+                var sub = document.createElement('span');
+                sub.textContent = 'Official';
+                holder.appendChild(strong);
+                holder.appendChild(sub);
+
+                img.style.display = 'none';
+                box.appendChild(holder);
+            }
+
+            $all('.logo-box img, .header-logo-box img').forEach(function (img, i) {
+                img.setAttribute('decoding', 'async');
+                if (i > 0 && !img.getAttribute('loading')) { img.setAttribute('loading', 'lazy'); }
+                if (i === 0) { img.setAttribute('fetchpriority', 'high'); }
+
+                img.addEventListener('error', function () { fallbackFor(img); });
+                /* covers files that already failed before this script ran */
+                if (img.complete && img.naturalWidth === 0) { fallbackFor(img); }
+            });
+        });
+
+        /* ------------------------------------------------------------
+           8. ACCESSIBILITY POLISH  (attributes only — no markup edits)
+           ------------------------------------------------------------ */
+        safely(function () {
+            var canvas = document.getElementById('fallingCashCanvas');
+            if (canvas) { canvas.setAttribute('aria-hidden', 'true'); }
+
+            var bg = $('.bg-stadium');
+            if (bg) { bg.setAttribute('aria-hidden', 'true'); }
+
+            var toast = document.getElementById('liveFomoPopup');
+            if (toast) {
+                toast.setAttribute('role', 'status');
+                toast.setAttribute('aria-live', 'polite');
+                toast.setAttribute('aria-atomic', 'true');
+            }
+
+            var loader = document.getElementById('pageLoader');
+            if (loader) {
+                loader.setAttribute('role', 'status');
+                loader.setAttribute('aria-label', 'Loading platforms');
+            }
+
+            var wa = $('.floating-wa-btn');
+            if (wa) { wa.setAttribute('aria-label', 'Chat with WINZONE support on WhatsApp'); }
+
+            $all('.team-card').forEach(function (card) {
+                var title = $('.team-title', card);
+                if (title && title.textContent) {
+                    card.setAttribute('aria-label', title.textContent.trim() + ' — get your ID on WhatsApp');
+                }
+            });
+
+            var nav = $('.interactive-filter-nav');
+            var pills = $all('.filter-pill');
+            if (nav && pills.length) {
+                nav.setAttribute('role', 'group');
+                nav.setAttribute('aria-label', 'Filter platforms');
+
+                function syncPills() {
+                    pills.forEach(function (p) {
+                        p.setAttribute('aria-pressed', p.classList.contains('active') ? 'true' : 'false');
+                    });
+                }
+                syncPills();
+                /* runs after the original inline handler has updated the classes */
+                nav.addEventListener('click', function () { window.setTimeout(syncPills, 0); });
+            }
+        });
+
+        /* ------------------------------------------------------------
+           9. BATTERY SAVER  —  pause decorative motion in hidden tabs
+           ------------------------------------------------------------ */
+        safely(function () {
+            document.addEventListener('visibilitychange', function () {
+                root.classList.toggle('wz-idle', document.hidden);
+            });
+        });
+
+        /* ------------------------------------------------------------
+           10. LOADER SAFETY NET
+               If a font, image or CDN stalls, `load` can fire very late.
+               This only acts long after the normal path would have run.
+           ------------------------------------------------------------ */
+        safely(function () {
+            window.setTimeout(function () {
+                var loader = document.getElementById('pageLoader');
+                if (loader && !loader.classList.contains('loader-hidden')) {
+                    loader.classList.add('loader-hidden');
+                    window.setTimeout(function () {
+                        if (loader.parentNode) { loader.parentNode.removeChild(loader); }
+                    }, 600);
+                }
+            }, 6000);
+        });
+    })();
+    </script>
+
+</body>
+</html>
