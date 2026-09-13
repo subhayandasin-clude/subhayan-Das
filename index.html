@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta id="themeColor" name="theme-color" content="#05070E">
+
+<title>Customer Desk — Official WhatsApp Support</title>
+<meta name="description" content="Talk to our official merchant support desk on WhatsApp. Encrypted, direct, and answered by a real representative — no forms and no sign-up.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Customer Desk — Official WhatsApp Support">
+<meta property="og:description" content="Talk to our official merchant support desk on WhatsApp. Encrypted, direct, and answered by a real representative.">
+<meta name="twitter:card" content="summary">
+
+<!-- Resolve the colour theme before first paint so the page never flashes. -->
+<script>
+(function(){
+  try {
+    var stored = localStorage.getItem('cd-theme');
+    var theme = (stored === 'light' || stored === 'dark')
+      ? stored
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) { /* keep the markup default */ }
+})();
+</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4581131502157714');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4581131502157714&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="//wa.me">
+<link rel="dns-prefetch" href="//connect.facebook.net">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   1. Design tokens
+   ========================================================================== */
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Space Grotesk', var(--font-sans);
+
+  /* Radii */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-2xl: 28px;
+  --r-full: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --dur-1: 0.16s;
+  --dur-2: 0.26s;
+  --dur-3: 0.42s;
+
+  /* Action colour — identical in both themes so the CTA keeps one brand
+     identity and one measured contrast ratio on every background.
+     White on the lower half of the gradient measures ~5.1:1 (AA);
+     the 19px/700 title over the mid-tone measures ~4.1:1 (AA large). */
+  --wa-top: #14A155;
+  --wa-bottom: #0A7A3E;
+  --wa-shadow: rgba(10, 110, 58, 0.55);
+}
+
+/* --- Dark theme (default) --- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #05070E;
+  --wash-a: rgba(16, 185, 129, 0.11);
+  --wash-b: rgba(56, 189, 248, 0.09);
+  --grid-line: rgba(255, 255, 255, 0.05);
+
+  --card-bg: rgba(13, 18, 31, 0.74);
+  --card-bg-solid: #0D1220;
+  --card-border: rgba(255, 255, 255, 0.10);
+  --card-shadow: 0 32px 64px -28px rgba(0, 0, 0, 0.9), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+
+  --surface-1: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --surface-border: rgba(255, 255, 255, 0.085);
+  --hairline: rgba(255, 255, 255, 0.12);
+
+  --text-1: #F3F6FB;
+  --text-2: #A5B3C6;
+  --text-3: #7A8899;
+
+  --accent: #56C8F7;
+  --accent-soft: rgba(56, 189, 248, 0.13);
+  --accent-border: rgba(56, 189, 248, 0.28);
+
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.12);
+  --ok-border: rgba(52, 211, 153, 0.30);
+
+  --focus: #7DD3FC;
+
+  --bubble-in-bg: rgba(255, 255, 255, 0.06);
+  --bubble-in-border: rgba(255, 255, 255, 0.09);
+  --bubble-in-text: #E6ECF5;
+  --bubble-out-bg: linear-gradient(165deg, #0B6B4A 0%, #06543A 100%);
+  --bubble-out-border: rgba(37, 211, 102, 0.30);
+  --bubble-out-text: #ECFDF3;
+  --chat-dot: rgba(255, 255, 255, 0.045);
+}
+
+/* --- Light theme --- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #EEF2F8;
+  --wash-a: rgba(16, 185, 129, 0.13);
+  --wash-b: rgba(56, 189, 248, 0.14);
+  --grid-line: rgba(15, 23, 42, 0.045);
+
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-bg-solid: #FFFFFF;
+  --card-border: rgba(15, 23, 42, 0.08);
+  --card-shadow: 0 28px 60px -30px rgba(15, 23, 42, 0.38), 0 4px 12px -6px rgba(15, 23, 42, 0.10);
+
+  --surface-1: rgba(15, 23, 42, 0.035);
+  --surface-2: rgba(15, 23, 42, 0.06);
+  --surface-border: rgba(15, 23, 42, 0.08);
+  --hairline: rgba(15, 23, 42, 0.10);
+
+  --text-1: #0B1220;
+  --text-2: #4C5C72;
+  --text-3: #5F6E85;
+
+  --accent: #035E91;
+  --accent-soft: rgba(3, 94, 145, 0.09);
+  --accent-border: rgba(3, 94, 145, 0.20);
+
+  --ok: #0A7A46;
+  --ok-soft: rgba(10, 122, 70, 0.09);
+  --ok-border: rgba(10, 122, 70, 0.22);
+
+  --focus: #035E91;
+
+  --bubble-in-bg: #FFFFFF;
+  --bubble-in-border: rgba(15, 23, 42, 0.09);
+  --bubble-in-text: #16202F;
+  --bubble-out-bg: linear-gradient(165deg, #DCF8C6 0%, #D1F4C0 100%);
+  --bubble-out-border: rgba(10, 122, 70, 0.22);
+  --bubble-out-text: #10331F;
+  --chat-dot: rgba(15, 23, 42, 0.05);
+}
+
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 5vw, 40px) clamp(14px, 4vw, 24px);
+  padding-bottom: calc(clamp(16px, 5vw, 40px) + env(safe-area-inset-bottom));
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-1);
+  background-color: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4, p, figure { margin: 0; }
+
+svg { display: block; flex-shrink: 0; }
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--r-xs);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   3. Ambient backdrop — painted gradients only (no blur filters, no
+      animated layers) so the first paint stays cheap on low-end devices.
+   ========================================================================== */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.backdrop::before,
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop::before {
+  background-image:
+    radial-gradient(900px 520px at 50% -12%, var(--wash-a), transparent 62%),
+    radial-gradient(760px 520px at 108% 104%, var(--wash-b), transparent 60%);
+}
+
+.backdrop::after {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(circle at 50% 36%, #000 30%, transparent 78%);
+          mask-image: radial-gradient(circle at 50% 36%, #000 30%, transparent 78%);
+}
+
+/* ==========================================================================
+   4. Card shell
+   ========================================================================== */
+.shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 424px;
+  transition: transform var(--dur-3) var(--ease-out);
+  transform-style: preserve-3d;
+}
+
+.card {
+  position: relative;
+  padding: clamp(18px, 5vw, 24px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-2xl);
+  background-color: var(--card-bg);
+  background-image:
+    radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), var(--accent-soft), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 34%);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+          backdrop-filter: blur(20px) saturate(130%);
+  animation: card-in 0.7s var(--ease-out) both;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card { background-color: var(--card-bg-solid); }
+}
+
+/* Hairline highlight along the top edge — a static detail, not an animation. */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hairline), transparent);
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   5. Card header
+   ========================================================================== */
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.brand__text { min-width: 0; }
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand__role {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.header__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.status {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 9px;
+  border: 1px solid var(--ok-border);
+  border-radius: var(--r-full);
+  background: var(--ok-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ok);
+  white-space: nowrap;
+}
+
+.status__dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* The only idle motion on the page: it carries real information (we are
+   online) and stays under 40% opacity change. */
+.status__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  animation: dot-breathe 2.8s var(--ease-out) infinite;
+}
+
+@keyframes dot-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50%      { transform: scale(2.1); opacity: 0; }
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color var(--dur-1) linear, background var(--dur-1) linear, border-color var(--dur-1) linear;
+}
+
+.icon-btn:hover {
+  color: var(--text-1);
+  background: var(--surface-2);
+  border-color: var(--hairline);
+}
+
+.icon-btn .icon-moon { display: none; }
+[data-theme="light"] .icon-btn .icon-moon { display: block; }
+[data-theme="light"] .icon-btn .icon-sun { display: none; }
+
+/* ==========================================================================
+   6. Conversation preview
+   ========================================================================== */
+.chat {
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-xl);
+  background: var(--surface-1);
+  overflow: hidden;
+}
+
+.chat__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--surface-border);
+  background: var(--surface-1);
+}
+
+.agent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.agent__avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-1);
+}
+
+.agent__presence {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--card-bg-solid);
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.agent__text { min-width: 0; }
+
+.agent__name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent__meta {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat__sla {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r-xs);
+  background: var(--accent-soft);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.chat__thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 13px 16px;
+  background-image: radial-gradient(var(--chat-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.chat__label {
+  align-self: center;
+  padding: 3px 11px;
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* The typing indicator and the incoming bubble share one grid cell, so the
+   indicator can be swapped for the message with zero layout shift. */
+.slot {
+  display: grid;
+  min-height: 38px;
+}
+
+.slot > * {
+  grid-area: 1 / 1;
+  justify-self: start;
+  align-self: end;
+}
+
+.bubble {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: var(--r-md);
+  font-size: 13.5px;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
+}
+
+.bubble.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.bubble--in {
+  border: 1px solid var(--bubble-in-border);
+  border-bottom-left-radius: 4px;
+  background: var(--bubble-in-bg);
+  color: var(--bubble-in-text);
+}
+
+.bubble--out {
+  justify-self: end;
+  border: 1px solid var(--bubble-out-border);
+  border-bottom-right-radius: 4px;
+  background: var(--bubble-out-bg);
+  color: var(--bubble-out-text);
+}
+
+.bubble__meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 11px 13px;
+  border: 1px solid var(--bubble-in-border);
+  border-radius: var(--r-md);
+  border-bottom-left-radius: 4px;
+  background: var(--bubble-in-bg);
+  opacity: 0;
+  transition: opacity var(--dur-2) linear;
+}
+
+.typing.is-shown { opacity: 1; }
+
+.typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-3);
+  animation: typing 1.25s ease-in-out infinite;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.16s; }
+.typing span:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30%           { transform: translateY(-3px); opacity: 1; }
+}
+
+/* ==========================================================================
+   7. WhatsApp CTA — the primary conversion element.
+      Prominence comes from size, contrast, elevation and placement rather
+      than idle animation. Every state (hover / active / focus / busy /
+      touch) is specified explicitly.
+   ========================================================================== */
+.cta-zone { margin-top: 18px; }
+
+.wa-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: var(--r-lg);
+  background-color: var(--wa-bottom);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, var(--wa-top) 0%, var(--wa-bottom) 100%);
+  color: #FFFFFF;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 14px 30px -14px var(--wa-shadow),
+    0 2px 5px -1px rgba(0, 0, 0, 0.16);
+  transition:
+    transform var(--dur-2) var(--ease-spring),
+    box-shadow var(--dur-2) var(--ease-out),
+    filter var(--dur-1) linear;
+}
+
+.wa-cta__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform var(--dur-2) var(--ease-spring), background var(--dur-2) var(--ease-out);
+}
+
+.wa-cta__icon svg {
+  width: 24px;
+  height: 24px;
+  fill: #FFFFFF;
+}
+
+.wa-cta__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.wa-cta__title {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wa-cta__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wa-cta__sub--busy { display: none; }
+
+.wa-cta__go {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  transition: transform var(--dur-2) var(--ease-spring), background var(--dur-2) var(--ease-out);
+}
+
+.wa-cta__spinner { display: none; }
+
+/* Pointer-capable devices only, so touch taps never leave a stuck hover. */
+@media (hover: hover) and (pointer: fine) {
+  .wa-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+      0 20px 38px -16px var(--wa-shadow),
+      0 4px 10px -2px rgba(0, 0, 0, 0.2);
+  }
+  .wa-cta:hover .wa-cta__go {
+    transform: translateX(3px);
+    background: rgba(255, 255, 255, 0.24);
+  }
+  .wa-cta:hover .wa-cta__icon {
+    transform: scale(1.04);
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.wa-cta:active {
+  transform: translateY(1px) scale(0.994);
+  filter: brightness(0.97);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.18),
+    0 6px 14px -8px var(--wa-shadow);
+}
+
+.wa-cta:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Busy state: the button reports the hand-off instead of going dead. */
+.wa-cta.is-busy {
+  pointer-events: none;
+  filter: saturate(0.92);
+}
+
+.wa-cta.is-busy .wa-cta__sub--idle { display: none; }
+.wa-cta.is-busy .wa-cta__sub--busy { display: block; }
+.wa-cta.is-busy .wa-cta__arrow { display: none; }
+
+.wa-cta.is-busy .wa-cta__spinner {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* --- Supporting micro-copy --- */
+.cta-note {
+  margin-top: 10px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+.cta-alt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.copy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-full);
+  background: var(--surface-1);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color var(--dur-1) linear, background var(--dur-1) linear, border-color var(--dur-1) linear;
+}
+
+.copy-chip:hover {
+  color: var(--text-1);
+  background: var(--surface-2);
+  border-color: var(--hairline);
+}
+
+.copy-chip svg { width: 13px; height: 13px; }
+
+/* Shown only if the WhatsApp hand-off does not appear to have happened. */
+.cta-fallback {
+  display: none;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.cta-fallback.is-shown { display: block; }
+
+.cta-fallback a {
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 2px;
+}
+
+/* ==========================================================================
+   8. Trust markers & footer
+   ========================================================================== */
+.trust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--surface-border);
+}
+
+.trust__item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  transition: border-color var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+}
+
+.trust__item:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.trust__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r-xs);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.trust__label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+
+.card__footer {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.card__footer p {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.footer-links a {
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color var(--dur-1) linear;
+}
+
+.footer-links a:hover {
+  color: var(--ok);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-links span {
+  color: var(--text-3);
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   9. Sticky CTA — appears only when the primary button is scrolled out of
+      view, so it never duplicates a visible control or covers content.
+   ========================================================================== */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px clamp(12px, 4vw, 20px);
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--card-border);
+  background: var(--card-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+          backdrop-filter: blur(16px) saturate(130%);
+  box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, 0.6);
+  transform: translateY(102%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    opacity var(--dur-2) var(--ease-out),
+    visibility 0s linear var(--dur-3);
+}
+
+.sticky-cta.is-shown {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.sticky-cta__inner {
+  max-width: 424px;
+  margin: 0 auto;
+}
+
+.sticky-cta .wa-cta {
+  min-height: 56px;
+  padding: 9px 12px;
+  border-radius: var(--r-md);
+}
+
+.sticky-cta .wa-cta__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+}
+
+.sticky-cta .wa-cta__icon svg { width: 21px; height: 21px; }
+.sticky-cta .wa-cta__title { font-size: 16px; }
+.sticky-cta .wa-cta__sub { font-size: 11.5px; }
+
+/* ==========================================================================
+   10. Toast
+   ========================================================================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 60;
+  padding: 9px 15px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-full);
+  background: var(--card-bg-solid);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-1);
+  white-space: nowrap;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    opacity var(--dur-2) var(--ease-out),
+    visibility 0s linear var(--dur-2);
+}
+
+.toast.is-shown {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+body.has-sticky .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+/* ==========================================================================
+   11. Responsive refinements
+   ========================================================================== */
+/* Phones: the CTA steps down one size so neither of its lines ever wraps. */
+@media (max-width: 400px) {
+  /* Reclaim width in the chat bar so no name truncates at 360px. */
+  .chat__bar { padding: 10px 11px; }
+  .agent { gap: 9px; }
+  .agent__avatar { width: 34px; height: 34px; font-size: 12px; }
+  .chat__sla { padding: 3px 7px; font-size: 10px; }
+
+  .wa-cta { gap: 11px; padding: 11px 12px; }
+  .wa-cta__icon { width: 38px; height: 38px; border-radius: var(--r-sm); }
+  .wa-cta__icon svg { width: 22px; height: 22px; }
+  .wa-cta__title { font-size: 17.5px; }
+  .wa-cta__sub { font-size: 11.5px; }
+  .wa-cta__go { width: 28px; height: 28px; }
+}
+
+@media (max-width: 359px) {
+  .card { padding: 16px 14px; }
+  .brand__mark { width: 34px; height: 34px; }
+  .chat__sla { display: none; }
+  .trust { grid-template-columns: 1fr; }
+}
+
+/* Very small phones: the status label collapses to its dot (still announced
+   to screen readers) and the decorative arrow goes before any text does. */
+@media (max-width: 339px) {
+  .status {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .status__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .wa-cta__go { display: none; }
+  .wa-cta__title { font-size: 16.5px; }
+}
+
+@media (min-width: 768px) {
+  .shell { max-width: 440px; }
+  .card { padding: 26px; }
+}
+
+/* Landscape phones: the card scrolls rather than being squeezed. */
+@media (max-height: 620px) {
+  body { align-items: flex-start; }
+}
+
+/* ==========================================================================
+   12. Preference queries
+   ========================================================================== */
+@media (prefers-contrast: more) {
+  :root {
+    --card-border: currentColor;
+    --surface-border: rgba(128, 128, 128, 0.6);
+    --hairline: rgba(128, 128, 128, 0.7);
+  }
+  .wa-cta { border-color: #FFFFFF; }
+  .cta-note, .cta-alt, .trust__label, .card__footer p { color: var(--text-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    /* Zero the delays too, or the visibility hand-off on the sticky CTA and
+       toast would still wait out a transition that no longer runs. */
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .bubble { opacity: 1; transform: none; }
+  .typing { display: none; }
+  .shell { transform: none !important; }
+  /* The spinner stays legible without spinning. */
+  .wa-cta.is-busy .wa-cta__spinner {
+    animation: none !important;
+    border-top-color: rgba(255, 255, 255, 0.35);
+    border-right-color: #FFFFFF;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true"></div>
+
+<main class="shell" id="shell">
+  <section class="card" id="card" aria-labelledby="brandName">
+
+    <!-- ── Header ─────────────────────────────────────────────── -->
+    <header class="card__header">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <h1 class="brand__name" id="brandName">Customer Desk</h1>
+          <span class="brand__role">Direct Merchant Assistance</span>
+        </span>
+      </div>
+
+      <div class="header__tools">
+        <span class="status">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span class="status__text">Online</span>
+        </span>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to light theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2M12 19.5v2M4.4 4.4l1.4 1.4M18.2 18.2l1.4 1.4M2.5 12h2M19.5 12h2M4.4 19.6l1.4-1.4M18.2 5.8l1.4-1.4"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Conversation preview ───────────────────────────────── -->
+    <section class="chat" aria-labelledby="chatHeading">
+      <h2 class="sr-only" id="chatHeading">Preview of a support conversation</h2>
+
+      <div class="chat__bar">
+        <div class="agent">
+          <span class="agent__avatar" aria-hidden="true">
+            CS
+            <span class="agent__presence"></span>
+          </span>
+          <span class="agent__text">
+            <span class="agent__name">Support Representative</span>
+            <span class="agent__meta">Official Merchant Assistant</span>
+          </span>
+        </div>
+        <span class="chat__sla">&lt; 2m reply</span>
+      </div>
+
+      <div class="chat__thread">
+        <span class="chat__label">Encrypted WhatsApp Session</span>
+
+        <!-- Typing indicator and the reply share one grid cell: swapping
+             them causes no layout shift. -->
+        <div class="slot">
+          <div class="typing" id="typing" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="bubble bubble--in" id="msgIn">
+            Hello! Welcome to our direct support desk. How may we assist you with our services and information today?
+            <span class="bubble__meta">Just now</span>
+          </p>
+        </div>
+
+        <p class="bubble bubble--out" id="msgOut">
+          Hello, I would like to inquire about your product catalog and details.
+          <span class="bubble__meta">
+            Just now
+            <svg width="13" height="9" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 6.6l3.1 3.2L11 2.6M7.4 9.4L8.6 10.6 16.6 2.4"/>
+            </svg>
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Primary conversion action ──────────────────────────── -->
+    <div class="cta-zone">
+      <a
+        class="wa-cta"
+        id="waPrimary"
+        data-wa-cta
+        href="https://wa.me/919382592996?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20your%20product%20catalog%20and%20services."
+        aria-label="Chat with our official support desk on WhatsApp"
+      >
+        <span class="wa-cta__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.2 8.2 0 01-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.09-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07s.9 2.4 1.02 2.56c.12.17 1.76 2.68 4.26 3.76.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/>
+          </svg>
+        </span>
+
+        <span class="wa-cta__copy">
+          <span class="wa-cta__title">Chat on WhatsApp</span>
+          <span class="wa-cta__sub wa-cta__sub--idle">Official desk &middot; Online now</span>
+          <span class="wa-cta__sub wa-cta__sub--busy">Opening WhatsApp&hellip;</span>
+        </span>
+
+        <span class="wa-cta__go" aria-hidden="true">
+          <svg class="wa-cta__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h13M12 5.5l6.5 6.5-6.5 6.5"/>
+          </svg>
+          <span class="wa-cta__spinner"></span>
+        </span>
+      </a>
+
+      <p class="cta-note">Opens WhatsApp with your message ready to send &mdash; no forms, no sign&#8209;up.</p>
+
+      <div class="cta-alt">
+        <span>Prefer to save it?</span>
+        <button type="button" class="copy-chip" id="copyBtn" aria-label="Copy our WhatsApp number">
+          <span id="phoneText">+91 93825 92996</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2.5"/>
+            <path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="cta-fallback" id="waFallback">
+        Still here? WhatsApp may not be installed on this device &mdash;
+        <a id="waWebLink" href="https://web.whatsapp.com/send?phone=919382592996" rel="noopener">open WhatsApp Web</a>
+        or use the number above.
+      </p>
+    </div>
+
+    <!-- ── Trust markers ──────────────────────────────────────── -->
+    <ul class="trust">
+      <li class="trust__item">
+        <span class="trust__icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="10.5" width="17" height="10.5" rx="2.2"/>
+            <path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"/>
+          </svg>
+        </span>
+        <span class="trust__label">End-to-End Encryption</span>
+      </li>
+      <li class="trust__item">
+        <span class="trust__icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 11.1V12a9.5 9.5 0 1 1-5.6-8.7"/>
+            <path d="M21.5 4.5 12 14.1l-2.9-2.9"/>
+          </svg>
+        </span>
+        <span class="trust__label">Verified Support Portal</span>
+      </li>
+    </ul>
+
+    <!-- ── Footer ─────────────────────────────────────────────── -->
+    <footer class="card__footer">
+      <p>Official Customer Care &middot; Help Desk Portal</p>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="#privacy">Privacy Policy</a>
+        <span aria-hidden="true">&bull;</span>
+        <a href="#terms">Terms of Service</a>
+      </nav>
+    </footer>
+
+  </section>
+</main>
+
+<!-- Sticky CTA: revealed only when the primary button leaves the viewport. -->
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <div class="sticky-cta__inner">
+    <a
+      class="wa-cta"
+      id="waSticky"
+      data-wa-cta
+      href="https://wa.me/919382592996?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20your%20product%20catalog%20and%20services."
+      tabindex="-1"
+      aria-label="Chat with our official support desk on WhatsApp"
+    >
+      <span class="wa-cta__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.2 8.2 0 01-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.09-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07s.9 2.4 1.02 2.56c.12.17 1.76 2.68 4.26 3.76.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/>
+        </svg>
+      </span>
+      <span class="wa-cta__copy">
+        <span class="wa-cta__title">Chat on WhatsApp</span>
+        <span class="wa-cta__sub wa-cta__sub--idle">Online now &middot; replies in minutes</span>
+        <span class="wa-cta__sub wa-cta__sub--busy">Opening WhatsApp&hellip;</span>
+      </span>
+      <span class="wa-cta__go" aria-hidden="true">
+        <svg class="wa-cta__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h13M12 5.5l6.5 6.5-6.5 6.5"/>
+        </svg>
+        <span class="wa-cta__spinner"></span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================================================================
+     Configuration — the WhatsApp routing engine.
+     Phone pool, message templates, reference key and the hand-off delay
+     are preserved exactly as in the original implementation.
+     ====================================================================== */
+  var WA = {
+    phonePool: [
+      '919382592996'
+    ],
+    messageTemplates: [
+      'Hello, I would like to inquire about your product catalog and services.',
+      'Hi, please share more details regarding your available solutions.',
+      'Hello team, I need assistance with pricing and inquiries.',
+      'Hi there, I am interested in connecting with your merchant desk.'
+    ],
+    handoffDelay: 120,   // ms before the browser is handed to WhatsApp
+    fallbackDelay: 2400  // ms before we assume the hand-off did not happen
+  };
+
+  var $  = function (id) { return document.getElementById(id); };
+  var reduceMotion = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : { matches: false };
+
+  /* ======================================================================
+     Theme
+     ====================================================================== */
+  (function theme() {
+    var toggle = $('themeToggle');
+    var meta   = $('themeColor');
+    var root   = document.documentElement;
+    if (!toggle) { return; }
+
+    var COLORS = { dark: '#05070E', light: '#EEF2F8' };
+
+    function apply(next) {
+      root.setAttribute('data-theme', next);
+      if (meta) { meta.setAttribute('content', COLORS[next]); }
+      toggle.setAttribute(
+        'aria-label',
+        next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+      );
+      try { localStorage.setItem('cd-theme', next); } catch (e) { /* private mode */ }
+    }
+
+    apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+    toggle.addEventListener('click', function () {
+      apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  })();
+
+  /* ======================================================================
+     Toast / status announcements
+     ====================================================================== */
+  var toast = (function () {
+    var el = $('toast');
+    var timer = null;
+
+    return function show(message, duration) {
+      if (!el) { return; }
+      el.textContent = message;
+      el.classList.add('is-shown');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        el.classList.remove('is-shown');
+      }, duration || 2400);
+    };
+  })();
+
+  /* ======================================================================
+     Conversation preview
+     The agent types first, then the reply lands, then the visitor message —
+     the order a real thread would follow.
+     ====================================================================== */
+  (function conversation() {
+    var typing = $('typing');
+    var msgIn  = $('msgIn');
+    var msgOut = $('msgOut');
+    if (!msgIn || !msgOut) { return; }
+
+    if (reduceMotion.matches) {
+      msgIn.classList.add('is-shown');
+      msgOut.classList.add('is-shown');
+      return;
+    }
+
+    var timers = [];
+    function at(delay, fn) { timers.push(window.setTimeout(fn, delay)); }
+
+    at(260,  function () { if (typing) { typing.classList.add('is-shown'); } });
+    at(1180, function () {
+      if (typing) { typing.classList.remove('is-shown'); }
+      msgIn.classList.add('is-shown');
+    });
+    at(1900, function () { msgOut.classList.add('is-shown'); });
+
+    window.addEventListener('pagehide', function () {
+      for (var i = 0; i < timers.length; i++) { window.clearTimeout(timers[i]); }
+    });
+  })();
+
+  /* ======================================================================
+     WhatsApp conversion pathway
+     ====================================================================== */
+  (function whatsapp() {
+    var ctas     = document.querySelectorAll('[data-wa-cta]');
+    var fallback = $('waFallback');
+    var webLink  = $('waWebLink');
+    var phoneEl  = $('phoneText');
+    var copyBtn  = $('copyBtn');
+    var fallbackTimer = null;
+    var primaryNumber = WA.phonePool[0];
+
+    function pick(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    /* Short, human-readable reference so replies can be matched to a click. */
+    function referenceKey() {
+      return Math.random().toString(36).substring(2, 6).toUpperCase();
+    }
+
+    function buildUrl() {
+      var phone   = pick(WA.phonePool);
+      var message = pick(WA.messageTemplates) + ' [Ref: ' + referenceKey() + ']';
+      return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+    }
+
+    /* Meta Pixel conversion tracking (guarded — the pixel may be blocked). */
+    function trackConversion() {
+      if (typeof window.fbq !== 'function') { return; }
+      try {
+        window.fbq('track', 'Lead');
+        window.fbq('track', 'Contact');
+      } catch (e) { /* never block the hand-off on analytics */ }
+    }
+
+    function setBusy(isBusy) {
+      for (var i = 0; i < ctas.length; i++) {
+        ctas[i].classList.toggle('is-busy', isBusy);
+        if (isBusy) {
+          ctas[i].setAttribute('aria-busy', 'true');
+        } else {
+          ctas[i].removeAttribute('aria-busy');
+        }
+      }
+    }
+
+    /* Every button carries a real, working href so the page still converts
+       with JavaScript disabled and the link can be copied or opened in a
+       new tab. The href is refreshed on each click with a fresh message. */
+    function primeLinks() {
+      var url = buildUrl();
+      for (var i = 0; i < ctas.length; i++) { ctas[i].setAttribute('href', url); }
+    }
+
+    function handleClick(event) {
+      /* Let the browser own modified clicks (new tab, download, etc.). */
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+
+      event.preventDefault();
+
+      var url = buildUrl();
+      for (var i = 0; i < ctas.length; i++) { ctas[i].setAttribute('href', url); }
+
+      setBusy(true);
+      if (fallback) { fallback.classList.remove('is-shown'); }
+      trackConversion();
+
+      window.setTimeout(function () {
+        window.location.href = url;
+      }, WA.handoffDelay);
+
+      /* If we are still on this page moments later, WhatsApp almost
+         certainly did not open — surface a usable alternative. */
+      window.clearTimeout(fallbackTimer);
+      fallbackTimer = window.setTimeout(function () {
+        if (document.visibilityState !== 'visible') { return; }
+        setBusy(false);
+        if (fallback) { fallback.classList.add('is-shown'); }
+      }, WA.fallbackDelay);
+    }
+
+    for (var i = 0; i < ctas.length; i++) {
+      ctas[i].addEventListener('click', handleClick);
+    }
+
+    primeLinks();
+
+    /* Reset the busy state when the visitor returns (including from the
+       back/forward cache after switching to WhatsApp and back). */
+    function reset() {
+      window.clearTimeout(fallbackTimer);
+      setBusy(false);
+    }
+    window.addEventListener('pageshow', reset);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') { reset(); }
+    });
+
+    /* --- Number display, WhatsApp Web fallback and copy-to-clipboard --- */
+    function formatNumber(raw) {
+      if (raw.length === 12 && raw.indexOf('91') === 0) {
+        return '+91 ' + raw.slice(2, 7) + ' ' + raw.slice(7);
+      }
+      return '+' + raw;
+    }
+
+    if (phoneEl) { phoneEl.textContent = formatNumber(primaryNumber); }
+    if (copyBtn) {
+      copyBtn.setAttribute('aria-label', 'Copy our WhatsApp number ' + formatNumber(primaryNumber));
+    }
+    if (webLink) {
+      webLink.setAttribute('href', 'https://web.whatsapp.com/send?phone=' + primaryNumber);
+    }
+
+    function legacyCopy(text) {
+      var field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(field);
+      return ok;
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var text = '+' + primaryNumber;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { toast('Number copied'); },
+            function () {
+              toast(legacyCopy(text) ? 'Number copied' : 'Copy failed — select the number manually');
+            }
+          );
+          return;
+        }
+
+        toast(legacyCopy(text) ? 'Number copied' : 'Copy failed — select the number manually');
+      });
+    }
+  })();
+
+  /* ======================================================================
+     Sticky CTA — shown only while the primary button is out of view.
+     ====================================================================== */
+  (function stickyCta() {
+    var bar     = $('stickyCta');
+    var primary = $('waPrimary');
+    var sticky  = $('waSticky');
+    if (!bar || !primary || !sticky || !('IntersectionObserver' in window)) { return; }
+
+    function setVisible(visible) {
+      bar.classList.toggle('is-shown', visible);
+      bar.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      sticky.setAttribute('tabindex', visible ? '0' : '-1');
+      document.body.classList.toggle('has-sticky', visible);
+    }
+
+    new IntersectionObserver(function (entries) {
+      setVisible(!entries[0].isIntersecting);
+    }, { threshold: 0.2 }).observe(primary);
+  })();
+
+  /* ======================================================================
+     Pointer parallax — a 2.5° tilt plus a light source that follows the
+     cursor. Fine pointers only, rAF-batched, and off under reduced motion.
+     ====================================================================== */
+  (function tilt() {
+    if (!window.matchMedia) { return; }
+    if (reduceMotion.matches) { return; }
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) { return; }
+
+    var shell = $('shell');
+    var card  = $('card');
+    if (!shell || !card) { return; }
+
+    var MAX_TILT = 2.5;
+    var queued = false;
+    var rx = 0;
+    var ry = 0;
+
+    function paint() {
+      queued = false;
+      shell.style.transform =
+        'perspective(1400px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    }
+
+    function schedule() {
+      if (queued) { return; }
+      queued = true;
+      window.requestAnimationFrame(paint);
+    }
+
+    window.addEventListener('pointermove', function (event) {
+      var rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) { return; }
+
+      var px = (event.clientX - rect.left) / rect.width;
+      var py = (event.clientY - rect.top) / rect.height;
+
+      card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+
+      ry = (px - 0.5) * 2 * MAX_TILT;
+      rx = (0.5 - py) * 2 * MAX_TILT;
+      schedule();
+    }, { passive: true });
+
+    function release() {
+      rx = 0;
+      ry = 0;
+      card.style.removeProperty('--gx');
+      card.style.removeProperty('--gy');
+      schedule();
+    }
+
+    window.addEventListener('pointerleave', release, { passive: true });
+    window.addEventListener('blur', release);
+  })();
+
+})();
+</script>
+
+</body>
+</html>
